@@ -396,7 +396,8 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
   #mtab th:nth-child(n+4):nth-child(-n+6),#mtab td:nth-child(n+4):nth-child(-n+6){display:none}
   #subtab th:nth-child(2),#subtab td:nth-child(2),#subtab th:nth-child(4),#subtab td:nth-child(4),#subtab th:nth-child(5),#subtab td:nth-child(5){display:none}
   #btab th:first-child,
-  #mztab th:first-child,#btab td:first-child,#mztab td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;max-width:150px;white-space:normal}
+  #fmtab th:first-child,
+  #mztab th:first-child,#btab td:first-child,#fmtab td:first-child,#mztab td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;max-width:150px;white-space:normal}
   table select{font-size:16px}
   select{min-height:44px}
   /* transactions: one card per transaction instead of four squeezed columns */
@@ -751,8 +752,10 @@ main:has(#out:not([hidden])) .sub{display:none}
 :root[data-theme="dark"] .bc.over .bc-bar i{background:#FF4245}
 :root[data-theme="dark"] .bc-left .up{color:#FF4245}
 #b-more,
+#fm-more,
 #mz-more{margin-top:24px}
 #b-more summary,
+#fm-more summary,
 #mz-more summary{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;cursor:pointer}
 #b-mzfields{display:grid;gap:16px}
 #b-mzd .t-money input{border:0;border-radius:0;background:transparent;min-height:44px;padding:0;font-size:18px;font-weight:500}
@@ -873,7 +876,7 @@ h3{font-size:17px;font-weight:600;line-height:1.3}
 /* grouped cards */
 .panel,#upsec,#budsec{background:var(--surface);border:0;border-radius:20px;padding:24px;margin-top:20px}
 .panel.all-collapsed{padding:4px 24px!important}
-.t-card,.t-hero,.hh-sec,.bc,.bcard,.b-acct button,#b-more,#mz-more{background:var(--surface);border:0;border-radius:20px}
+.t-card,.t-hero,.hh-sec,.bc,.bcard,.b-acct button,#b-more,#fm-more,#mz-more{background:var(--surface);border:0;border-radius:20px}
 .t-hero{padding:24px;border-radius:24px}
 .t-card.on{box-shadow:0 0 0 2px var(--accent)}
 .bc.sum{background:var(--tint)}.bc.extra{border:1px dashed var(--line)}
@@ -884,8 +887,9 @@ h3{font-size:17px;font-weight:600;line-height:1.3}
 .b-acct button{box-shadow:none}
 .b-acct button[aria-checked="true"]{box-shadow:0 0 0 2px var(--bc);background:var(--surface)}
 #b-more,
+#fm-more,
 #mz-more{padding:0 20px 12px;margin-top:24px}
-.heat td.c,.heat th:first-child,#btab th:first-child,#mztab th:first-child,#btab td:first-child,#mztab td:first-child{background:var(--surface)}
+.heat td.c,.heat th:first-child,#btab th:first-child,#fmtab th:first-child,#mztab th:first-child,#btab td:first-child,#fmtab td:first-child,#mztab td:first-child{background:var(--surface)}
 .tile{border-radius:14px}
 .m.on,.row.on,.mrow.on,.mrow:hover,.row:hover{background:var(--soft)}
 th,td,.merch,.t-row,.hh-row,.hh-cols{border-color:var(--line)}
@@ -995,6 +999,12 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 #mz-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 #mz-note[hidden]{display:none}
 #mz-rows tr.ign td{opacity:.65}
+
+#fm-over:not(:empty){margin:0 0 16px}
+#fm-over.unusual{margin-top:0;background:color-mix(in srgb,var(--red,#FF383C) 12%,transparent);border-left:4px solid #FF383C}
+#fm-over p{margin:0}
+#fmtab tr.fm-tot td,#fmtab tr.fm-tot th{font-weight:600;border-top:2px solid var(--line)}
+#fmtab .fm-src{display:block;font-size:12px;font-weight:400;color:var(--muted)}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -1125,6 +1135,15 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 </div>
 <div id="b-full" hidden>
 <div class="b-bar" id="b-fbar"><span class="note" id="b-fnote">Every item, whichever account it comes out of.</span><span class="sp"></span><button class="btn ghost sm" id="b-fedit" type="button">Edit budget</button></div>
+<div id="fm-wrap">
+<div class="b-bar"><label class="note" for="fmm" id="fmml">Month</label><select id="fmm"></select></div>
+<p class="note" id="fm-empty" hidden>Upload an Amex statement and a Monzo statement and they’ll show up here together, against your planned budget.</p>
+<div id="fm-over"></div>
+<div class="b-grid" id="fm-cards"></div>
+<p class="note" id="fm-note"></p>
+<details id="fm-more" open><summary>Month by month: where we overspend</summary><div class="tw"><table id="fmtab"></table></div></details>
+</div>
+<h3 class="b-sub" id="fm-sh">Planned budget</h3>
 <div id="b-sheet"></div>
 </div>
 </section>
@@ -1617,8 +1636,9 @@ function hhCalc(d){var inc=Math.round(d.income.reduce(function(t,i){return t+(+i
   return{inc:inc,exp:exp,left:left,sav:sav,fun:Math.round((left-sav)*100)/100}}
 function hhColor(name){return gcol(name)}
 function drawMonzo(){B.hh=B.hh||hhLoad();var edit=!!B.he,d=B.hh;
-  $("b-fnote").textContent=edit?"Change any amount, item or source. Totals update as you type.":"Every item, whichever account it comes out of.";$("b-fedit").hidden=edit;
+  $("b-fnote").textContent=edit?"Change any amount, item or source. Totals update as you type.":"Amex and Monzo together, against your planned budget.";$("b-fedit").hidden=edit;
   if(B.acct==="monzo"&&window.mzDraw)mzDraw();
+  $("fm-wrap").hidden=edit;$("fm-sh").hidden=edit;if(B.acct==="full"&&!edit&&window.fmDraw)fmDraw();
   drawSheet(edit,B.he||B.hh)}
 function srcCell(it,edit,g,i){return edit?'<select data-h="s" data-s="'+esc(it.s)+'" data-g="'+g+'" data-i="'+i+'" aria-label="Source">'+HH_SRC.map(function(o){return'<option'+(o===it.s?" selected":"")+">"+o+"</option>"}).join("")+"</select>":'<span class="hh-src" data-s="'+esc(it.s)+'">'+esc(it.s)+"</span>"}
 function drawSheet(edit,d){var c=hhCalc(d),col=function(n){return(PAL[hhColor(n)]||PAL.blue)[1]};
@@ -2241,7 +2261,7 @@ function gColour(id,gs){if(id===OTHERG||id===IGN)return GREY;var g=gs.find(funct
 function gLabel(id,gs){if(id===IGN)return"Not counted";var g=gs.find(function(x){return x.id===id});return g?g.name:"Fun money"}
 
 /* ----- drawing ----- */
-function redraw(){if(window.B&&B.acct==="monzo")draw()}
+function redraw(){if(!window.B)return;if(B.acct==="monzo")draw();else if(B.acct==="full"&&!B.he&&window.fmDraw)fmDraw()}
 function card(html,gid){return html.replace('<div class="bc','<div data-mzg="'+esc(gid)+'" role="button" tabindex="0" class="bc'+(MZ.f===gid?" on":""))}
 function draw(){
   if(!MZ.uid||!$("b-monzo"))return;
@@ -2369,6 +2389,60 @@ $("mz-del").onclick=function(){
   $("mz-dlg").close();draw();delTx(id);toast("Transaction deleted")};
 $("mz-dx").onclick=function(){$("mz-dlg").close()};
 $("mz-dlg").addEventListener("click",function(e){if(e.target===$("mz-dlg"))$("mz-dlg").close()});
+
+
+/* ----- Full budget: Amex and Monzo together, against the planned budget ----- */
+var FUN="__fun",OTH="__oth",TRV="__trv",FM={m:null};
+function slug(n){return String(n).trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function lf(v,plan){return!plan?"No budget set":v>plan+.005?'<span class="up">'+gbp0.format(v-plan)+" over</span>":gbp0.format(plan-v)+" left"}
+function fmDraw(){
+  if(!$("fm-wrap"))return;
+  var gs=groups(),d=B.hh,gmap={},amex={},monzo={},am={},mm={};
+  G.groups.forEach(function(g){var nm=g.name.trim().toLowerCase(),hh=gs.find(function(x){return x.name.trim().toLowerCase()===nm||x.id===slug(nm)});gmap[g.id]=hh?hh.id:(nm==="fun money"?FUN:OTH)});
+  (BU.sp||[]).forEach(function(t){var m=mk(t.date),go=groupOf(t.cat),gid=t.cat===TRAVEL?TRV:(go?gmap[go.id]:OTH)||OTH;am[m]=1;var o=amex[m]||(amex[m]={});o[gid]=(o[gid]||0)+t.amt});
+  derive(gs).forEach(function(t){mm[t.m]=1;if(t.grp===IGN)return;var gid=t.grp===OTHERG?FUN:t.grp,o=monzo[t.m]||(monzo[t.m]={});o[gid]=(o[gid]||0)-t.amt});
+  var mset={};Object.keys(am).concat(Object.keys(mm)).forEach(function(k){mset[k]=1});
+  var ms=Object.keys(mset).sort(),has=ms.length>0;
+  $("fm-empty").hidden=has;$("fmml").hidden=$("fmm").hidden=!has;$("fm-more").hidden=!has;$("fm-note").hidden=!has;
+  if(!has){$("fm-over").innerHTML="";$("fm-over").className="";$("fm-cards").innerHTML="";$("fmtab").innerHTML="";return}
+  if(!FM.m||(FM.m!=="avg"&&ms.indexOf(FM.m)<0))FM.m=ms[ms.length-1];
+  var avg=FM.m==="avg",tag=function(m){return am[m]&&mm[m]?"":am[m]?"Amex only":"Monzo only"};
+  $("fmm").innerHTML='<option value="avg"'+(avg?" selected":"")+">Monthly average (all months so far)</option>"+ms.slice().reverse().map(function(m){return'<option value="'+m+'"'+(m===FM.m?" selected":"")+">"+mlabel(m)+(tag(m)?" ("+tag(m)+")":"")+"</option>"}).join("");
+  var rows=gs.map(function(g){return{id:g.id,name:g.name,plan:hhSum(g.items,null),col:hhColor(g.name),counted:true}});
+  rows.push({id:FUN,name:"Fun money",plan:Math.max(0,hhCalc(d).fun),col:gcol("Fun money"),counted:true});
+  var xr=[{id:OTH,name:"Other Amex groups",plan:0,col:"blue",counted:true,x:"No budget"},{id:TRV,name:"Travel",plan:0,col:"blue",counted:false,x:"Extra"}];
+  var part=function(src,m,id){return rd(((src[m]||{})[id])||0)},
+    val=function(src,id){return avg?ms.reduce(function(q,m){return q+part(src,m,id)},0)/ms.length:part(src,FM.m,id)},
+    spent=function(m,id){return rd(part(amex,m,id)+part(monzo,m,id))};
+  var cards=[],over=[],totS=0,totP=0,totA=0,totZ=0;
+  rows.concat(xr).forEach(function(r){var a=val(amex,r.id),z=val(monzo,r.id),v=rd(a+z);
+    if(r.counted){totS+=v;totP+=r.plan;totA+=a;totZ+=z}
+    if(r.plan<=0&&Math.abs(v)<.005)return;
+    if(r.plan>0&&v>r.plan+.005)over.push({r:r,v:v});
+    var split=" · Amex "+gbp0.format(a)+" · Monzo "+gbp0.format(z);
+    cards.push(r.x?bc(r.name,v,0,"blue",{extra:1,tag:r.x,sub:avg?"a month on average":"spent",left:(r.id===TRV?"Not part of the budget":"No matching budget")+split}):bc(r.name,v,r.plan,r.col,{left:lf(v,r.plan)+split}))});
+  cards.unshift(bc("All spending",rd(totS),rd(totP),"blue",{sum:1,left:lf(rd(totS),rd(totP))+" · Amex "+gbp0.format(totA)+" · Monzo "+gbp0.format(totZ)}));
+  $("fm-cards").innerHTML=cards.join("");
+  over.sort(function(x,y){return(y.v-y.r.plan)-(x.v-x.r.plan)});
+  var when=avg?"on average":"in "+mlabel(FM.m),oe=$("fm-over");
+  oe.className=over.length?"unusual":"";
+  oe.innerHTML=over.length?"<h3>Over budget "+when+"</h3>"+over.map(function(o){return'<div class="urow"><span>'+esc(o.r.name)+"</span><span>"+gbp0.format(o.v)+" of "+gbp0.format(o.r.plan)+' · <span class="up">'+gbp0.format(o.v-o.r.plan)+" over</span></span></div>"}).join(""):'<p class="note">Nothing is over budget '+when+".</p>";
+  var msgs=[];
+  if(!avg&&!am[FM.m])msgs.push("No Amex spending found for "+mlabel(FM.m)+" yet, so only Monzo is included.");
+  if(!avg&&!mm[FM.m])msgs.push("No Monzo transactions found for "+mlabel(FM.m)+" yet, so only Amex is included.");
+  if(avg&&ms.some(function(m){return tag(m)}))msgs.push("Some months only have one account’s data (marked in the table), so averages can look low.");
+  msgs.push("Months are calendar months. Amex travel is kept out of the totals, as on the Amex budget page.");
+  $("fm-note").textContent=msgs.join(" ");
+  var tr=rows.concat(xr).filter(function(r){return r.plan>0||ms.some(function(m){return Math.abs(spent(m,r.id))>=.005})}),
+    tot=function(m){return rd(rows.concat(xr).reduce(function(q,r){return r.counted?q+spent(m,r.id):q},0))};
+  $("fmtab").innerHTML='<thead><tr><th>Group</th><th class="n">Budget</th><th class="n">Average</th>'+ms.map(function(m){return'<th class="n">'+mlabel(m)+(tag(m)?'<span class="fm-src">'+tag(m)+"</span>":"")+"</th>"}).join("")+"</tr></thead><tbody>"+
+    tr.map(function(r){var a=ms.reduce(function(q,m){return q+spent(m,r.id)},0)/ms.length;
+      return"<tr><td>"+esc(r.name)+(r.x?'<span class="catlist">'+(r.id===TRV?"Extra, not budgeted":"No matching budget")+"</span>":"")+'</td><td class="n">'+(r.plan?gbp0.format(r.plan):"–")+'</td><td class="n">'+(Math.abs(a)>=.005?gbp0.format(a):"–")+"</td>"+
+        ms.map(function(m){var v=spent(m,r.id),o=r.plan>0&&v>r.plan+.005;return'<td class="n'+(o?" ovr up":"")+'">'+(Math.abs(v)>=.005?gbp0.format(v):"–")+(o?'<span class="catlist up">+'+gbp0.format(v-r.plan)+"</span>":"")+"</td>"}).join("")+"</tr>"}).join("")+
+    '<tr class="fm-tot"><td>Total</td><td class="n">'+gbp0.format(rd(totP))+'</td><td class="n">'+gbp0.format(ms.reduce(function(q,m){return q+tot(m)},0)/ms.length)+"</td>"+ms.map(function(m){var v=tot(m),o=v>totP+.005;return'<td class="n'+(o?" ovr up":"")+'">'+gbp0.format(v)+"</td>"}).join("")+"</tr>"+
+    '<tr><td>Over or under</td><td class="n"></td><td class="n"></td>'+ms.map(function(m){var v=tot(m),df=rd(v-totP);return'<td class="n">'+(df>0?'<span class="up">'+gbp0.format(df)+" over</span>":gbp0.format(-df)+" under")+"</td>"}).join("")+"</tr></tbody>"}
+window.fmDraw=fmDraw;
+$("fmm").onchange=function(){FM.m=this.value;fmDraw()};
 
 /* ----- sign in / out ----- */
 window.mzDraw=draw;
