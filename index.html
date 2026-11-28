@@ -318,9 +318,9 @@ h2.is-collapsed,.top.is-collapsed h2,#budsec .top.is-collapsed h2{margin-bottom:
 #bform input[type=checkbox]{width:20px;height:20px;min-height:0;max-width:none;accent-color:var(--accent)}
 .ccomb{width:180px!important;min-height:32px!important;padding:4px 12px!important}
 .oa{margin-top:32px}.catlist{display:block;color:var(--muted);font-size:13px;line-height:1.3;font-weight:400}
-#rn{width:min(520px,calc(100% - 32px));max-height:min(90vh,800px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 8px 32px rgba(0,0,0,.25)}
-#rn[open]{display:flex;flex-direction:column}
-#rn::backdrop{background:rgba(32,33,36,.6)}
+#rn,#lay{width:min(520px,calc(100% - 32px));max-height:min(90vh,800px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 8px 32px rgba(0,0,0,.25)}
+#rn[open],#lay[open]{display:flex;flex-direction:column}
+#rn::backdrop,#lay::backdrop{background:rgba(32,33,36,.6)}
 #rnbody{flex:1 1 auto;overflow:auto;padding:0 24px 8px}
 .rnrow{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px}
 .rnrow i{display:block;width:16px;height:16px;border-radius:4px}
@@ -420,7 +420,7 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
   .bcats{grid-template-columns:1fr}
   .bcats select{width:100%;max-width:none}
   /* dialogs fill the screen width */
-  #calc,#rn{width:calc(100% - 16px);min-width:0;max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px}
+  #calc,#rn,#lay{width:calc(100% - 16px);min-width:0;max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px}
   #csum{gap:8px 20px}
   .cbtns .btn{flex:1 1 auto}
   .cbtns .sp{display:none}
@@ -491,9 +491,9 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
   #bform td:nth-child(6) .btn{width:100%}
   #bform input:not([type=radio]):not([type=checkbox]){max-width:none}
   /* dialogs: bottom sheets that always fit the visible height */
-  #calc,#rn{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;overscroll-behavior:contain}
+  #calc,#rn,#lay{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;overscroll-behavior:contain}
   #calc{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
-  #rn{max-height:calc(100dvh - 16px)}
+  #rn,#lay{max-height:calc(100dvh - 16px)}
   .chead{padding:12px 16px 4px}
   .chead h2{font-size:20px}
   #calcbody,#rnbody{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -517,7 +517,7 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
 }
 /* short landscape phones: dialogs use the whole screen */
 @media(max-height:480px) and (max-width:900px){
-  #calc,#rn{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  #calc,#rn,#lay{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
   .cfoot .note{display:none}
 }
 /* ---------- Spending tracker: its own page, separate from the analyser ---------- */
@@ -891,8 +891,8 @@ a,.t-warn button{color:var(--accent)}
 @media(max-width:720px){#tabbar{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line)}.t-tab{font-size:10px;font-weight:500}.t-tab[aria-current="page"]{color:var(--accent)}.t-fabtab .t-ico{box-shadow:0 2px 8px rgba(0,136,255,.35)}}
 /* bars and sheets */
 main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,transparent)}
-#calc,#rn,#t-tx,#t-cat,#b-mzd{background:var(--sheet);border:0;border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
-#calc::backdrop,#rn::backdrop,#t-tx::backdrop,#t-cat::backdrop,#b-mzd::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#calc,#rn,#lay,#t-tx,#t-cat,#b-mzd{background:var(--sheet);border:0;border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+#calc::backdrop,#rn::backdrop,#lay::backdrop,#t-tx::backdrop,#t-cat::backdrop,#b-mzd::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .cfoot,.t-btns{background:var(--sheet)}
 .csec,.cfoot{border-color:var(--line)}
 #t-toast{background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--bg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -903,8 +903,8 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
   .panel.all-collapsed{padding:2px 16px!important}
   main .top h1,#trk .t-title,#bud .t-title{font-size:28px}
   .authcard{padding:24px}
-  #calc,#rn,#t-tx,#t-cat,#b-mzd{border-radius:24px 24px 0 0}
-  #calc::before,#rn::before,#t-tx::before,#t-cat::before,#b-mzd::before{content:"";display:block;flex:none;width:36px;height:5px;margin:6px auto 0;border-radius:3px;background:rgba(120,120,128,.4)}
+  #calc,#rn,#lay,#t-tx,#t-cat,#b-mzd{border-radius:24px 24px 0 0}
+  #calc::before,#rn::before,#lay::before,#t-tx::before,#t-cat::before,#b-mzd::before{content:"";display:block;flex:none;width:36px;height:5px;margin:6px auto 0;border-radius:3px;background:rgba(120,120,128,.4)}
 }
 
 /* Apple dark-mode system colours for rings and warnings */
@@ -916,6 +916,20 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 :root[data-theme="dark"] .unusual{border-left-color:#FF9230}
 :root[data-theme="dark"] .t-warn{border-left-color:#FF9230}
 :root[data-theme="dark"] .ovr{background:color-mix(in srgb,#FF4245 18%,transparent)}
+
+/* ---------- analyser layout editor + Monzo statement ---------- */
+.lay-off{display:none!important}
+#laybody{overflow-y:auto;padding:0 24px 16px;min-height:0}
+.layrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.layrow label{flex:1;display:flex;align-items:center;gap:12px;min-height:40px;min-width:0;cursor:pointer}
+.layrow input{width:20px;height:20px;flex:none}
+.layrow.off label span{color:var(--muted)}
+.layrow .btn{width:44px;padding:0;flex:none}
+#mz-drop{margin-bottom:16px}
+#mz-tx select{max-width:220px}
+#b-monzo .tw{margin-top:8px}
+#b-monzo h3.b-sub{margin-top:28px}
+@media(max-width:600px){#laybody{padding:0 16px 12px}#mz-tx select{max-width:150px}#mz-tx td{padding-left:4px;padding-right:4px}}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -936,7 +950,7 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 <div class="bar"><button class="btn ghost" id="sample" type="button">Try with sample data</button><span id="fname" class="note"></span></div>
 <div class="err" id="err" role="alert"></div>
 <div class="bar" id="savebar" hidden><button class="btn" id="save" type="button">Save to my history</button><button class="btn ghost" id="discard" type="button">Discard</button><span class="note" id="smsg"></span></div>
-<div class="viewbar"><div class="seg" id="seg" role="group" aria-label="View" hidden><button type="button" data-v="stmt" aria-pressed="true">By statement</button><button type="button" data-v="month" aria-pressed="false">Monthly</button></div><button class="btn ghost" id="colall" type="button">Collapse all</button></div>
+<div class="viewbar"><div class="seg" id="seg" role="group" aria-label="View" hidden><button type="button" data-v="stmt" aria-pressed="true">By statement</button><button type="button" data-v="month" aria-pressed="false">Monthly</button></div><span style="flex:1"></span><button class="btn ghost" id="laybtn" type="button">Customise layout</button><button class="btn ghost" id="colall" type="button">Collapse all</button></div>
 
 <div id="out" hidden>
   <section class="panel">
@@ -1026,9 +1040,20 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 <details id="b-more"><summary id="bh3">Month by month against budget</summary><div class="tw"><table id="btab"></table></div><p class="note" id="bavgnote" hidden></p></details>
 </div>
 <div id="b-monzo" hidden>
-<div class="b-bar"><span class="note">Planned each month</span><span class="sp"></span><button class="btn ghost sm" id="b-mzedit" type="button">Edit budget</button></div>
+<label class="drop" id="mz-drop"><b>Upload Monzo statement</b><span>Choose or drop your Monzo CSV export. It stays separate from the Analyser.</span><input type="file" id="mz-file" accept=".csv,text/csv"></label>
+<div class="err" id="mz-err" role="alert"></div>
+<div class="bar" id="mz-savebar" hidden><button class="btn" id="mz-save" type="button">Save to my history</button><button class="btn ghost" id="mz-discard" type="button">Discard</button><span class="note" id="mz-smsg"></span></div>
+<p class="note" id="mz-status" role="status"></p>
+<div class="b-bar"><label class="note" for="mz-m" id="mz-ml" hidden>Month</label><select id="mz-m" hidden></select><span class="note" id="mz-plan">Planned each month</span><span class="sp"></span><button class="btn ghost sm" id="b-mzedit" type="button">Edit budget</button></div>
 <div class="b-grid" id="b-mz"></div>
-<p class="note">Monzo spending isn’t tracked here yet, so the Monzo figures are your planned monthly amounts.</p>
+<p class="note" id="mz-note"></p>
+<div id="mz-detail" hidden>
+<h3 class="b-sub">Month by month against budget</h3><div class="tw"><table id="mz-tab"></table></div>
+<h3 class="b-sub">Monzo transactions</h3>
+<p class="note">Change where a payment counts and it applies to every payment with the same name. Choose Ignore for transfers between your own accounts.</p>
+<div class="tw"><table><thead><tr><th>Date</th><th>Name</th><th>Counts towards</th><th class="n">Amount</th></tr></thead><tbody id="mz-tx"></tbody></table></div>
+<div class="bar"><button class="btn ghost" id="mz-more" type="button" hidden>Show all</button></div>
+</div>
 </div>
 <div id="b-full" hidden>
 <div class="b-bar" id="b-fbar"><span class="note" id="b-fnote">Every item, whichever account it comes out of.</span><span class="sp"></span><button class="btn ghost sm" id="b-fedit" type="button">Edit budget</button></div>
@@ -1057,6 +1082,11 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 </form>
 </dialog>
 <div id="t-toast" role="status" aria-live="polite"></div>
+<dialog id="lay" aria-labelledby="layh">
+<div class="chead"><h2 id="layh">Customise layout</h2><button class="cx" id="layx" type="button" aria-label="Close">&#10005;</button></div>
+<div id="laybody"></div>
+<div class="cfoot"><div class="cbtns"><button class="btn ghost" id="layreset" type="button">Reset</button><span class="sp"></span><button class="btn" id="laydone" type="button">Done</button></div></div>
+</dialog>
 <dialog id="rn" aria-labelledby="rnh">
 <div class="chead"><h2 id="rnh">Edit categories</h2><button class="cx" id="rnx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
 <div id="rnbody"></div>
@@ -1120,6 +1150,7 @@ function load(text,name){
   var hi=rows.findIndex(function(r){return r.some(function(c){return /^\s*date/i.test(c)})&&r.some(function(c){return /amount|debit|credit/i.test(c)})});
   if(hi<0){$("err").textContent="I couldn’t find Date and Amount columns. Check this is the CSV download from Amex, not the PDF.";return}
   var h=rows[hi].map(function(x){return x.trim().toLowerCase()});
+  if(h.indexOf("money out")>=0||(h.indexOf("transaction id")>=0&&h.indexOf("emoji")>=0)){$("err").textContent="This looks like a Monzo statement. Upload it on the Budget page, under Monzo. The Analyser is for Amex only.";return}
   var iD=h.findIndex(function(x){return /^date/.test(x)});
   var iS=h.findIndex(function(x){return /^description/.test(x)});
   if(iS<0)iS=h.findIndex(function(x){return /merchant|details|payee|narrative/.test(x)});
@@ -1138,7 +1169,7 @@ function load(text,name){
   if(!raw.length){$("err").textContent="No transactions found in that file.";return}
   S.raw=raw;S.tover={};S.pend=null;S.flip=neg>pos;S.fc=null;S.fm=null;S.q="";S.all=false;
   $("flip").checked=false;$("q").value="";$("fname").textContent=name||"";
-  S.preview=true;S.file=name||"upload.csv";$("savebar").hidden=false;$("smsg").textContent="Preview only. Check it looks right (tick the flip box if charges show as negative), then save.";$("out").hidden=false;render();$("savebar").scrollIntoView({behavior:"smooth",block:"nearest"})}
+  S.preview=true;S.file=name||"upload.csv";$("savebar").hidden=false;$("smsg").textContent="Preview only. Check it looks right (tick the flip box if charges show as negative), then save.";$("out").hidden=false;render();applyLayout();$("savebar").scrollIntoView({behavior:"smooth",block:"nearest"})}
 
 function keyOf(d){return d.toUpperCase().replace(/[0-9#*\/]+/g," ").replace(/\s+/g," ").trim().split(" ").slice(0,2).join(" ")}
 function derive(){
@@ -1296,11 +1327,10 @@ $("more").onclick=function(){S.all=true;rows()};
 function readFile(f){if(!f)return;var r=new FileReader();r.onload=function(){load(r.result,f.name)};r.readAsText(f)}
 $("file").onchange=function(){readFile(this.files[0]);this.value=""};
 $("upbtn").onclick=function(){$("file").click()};
-["dragover","drop"].forEach(function(n){window.addEventListener(n,function(e){e.preventDefault();if(n==="drop"&&e.dataTransfer&&e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])})});
+["dragover","drop"].forEach(function(n){window.addEventListener(n,function(e){e.preventDefault();if(n==="drop"&&e.dataTransfer&&e.dataTransfer.files[0])(document.body.dataset.view==="budget"&&B.acct==="monzo"?mzReadFile:readFile)(e.dataTransfer.files[0])})});
 var dz=$("drop");
 ["dragenter","dragover"].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add("over")})});
 ["dragleave","drop"].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove("over")})});
-dz.addEventListener("drop",function(e){readFile(e.dataTransfer.files[0])});
 
 $("sample").onclick=function(){
   var items=[["TESCO STORES 3421 LONDON",54.2,3],["SAINSBURYS S/MKT LONDON",61.2,10],["WAITROSE 112 LONDON",32.8,17],["TFL TRAVEL CHARGE TFL.GOV.UK",24.5,5],["UBER *TRIP HELP.UBER.COM",17.3,12],["PRET A MANGER LONDON",6.45,6],["NANDOS LONDON",32.1,14],["DELIVEROO LONDON",28.9,19],["STARBUCKS COFFEE LONDON",4.85,8],["AMAZON.CO.UK*2K4 AMZN.CO.UK",42.99,9],["ZARA LONDON",59.95,21],["NETFLIX.COM",10.99,2],["SPOTIFY STOCKHOLM",11.99,2],["BRITISH GAS SERVICES",78,15],["THAMES WATER",35,15],["VODAFONE LTD",24,11],["BOOTS 2231 LONDON",14.2,13],["PUREGYM LONDON",24.99,1],["ODEON CINEMAS LONDON",23.5,22]];
@@ -1324,17 +1354,17 @@ sb.auth.onAuthStateChange(function(ev,session){
   USER=session?session.user:null;
   if(USER){document.querySelector("main").hidden=false;$("auth").hidden=true;
     if(loadedFor!==USER.id){loadedFor=USER.id;setTimeout(function(){$("sample").hidden=true;loadHistory()},0)}}
-  else{loadedFor=null;document.querySelector("main").hidden=true;$("auth").hidden=false;$("pw").value="";S.raw=[];S.over={};S.noavg={};CN={};CUSTOM=[];rebuildCats();$("out").hidden=true;$("upsec").hidden=true;BU={sp:[],ms:[]};B.hh=null;B.he=null;$("seg").hidden=true;$("savebar").hidden=true}});
+  else{loadedFor=null;document.querySelector("main").hidden=true;$("auth").hidden=false;$("pw").value="";S.raw=[];S.over={};S.noavg={};CN={};CUSTOM=[];rebuildCats();$("out").hidden=true;$("upsec").hidden=true;BU={sp:[],ms:[]};B.hh=null;B.he=null;$("seg").hidden=true;$("savebar").hidden=true;mzReset()}});
 
 async function loadHistory(){
-  S.preview=false;$("savebar").hidden=true;$("err").textContent="";
+  S.preview=false;$("savebar").hidden=true;$("err").textContent="";applyLayout();
   var all=[],from=0,step=1000;
   for(;;){var r=await sb.from("transactions").select("id,txn_date,description,amount,upload_id").order("txn_date",{ascending:true}).order("id").range(from,from+step-1);
     if(r.error){$("err").textContent="Could not load your history: "+r.error.message;return}
     all=all.concat(r.data);if(r.data.length<step)break;from+=step}
   var rl=await sb.from("category_rules").select("key,category");
   S.over={};S.tover={};S.pend=null;(rl.data||[]).forEach(function(x){if(x.key.indexOf("txn:")===0)S.tover[x.key.slice(4)]=x.category;else S.over[x.key]=x.category});
-  await loadBudgets();loadCatNames();loadNoAvg();
+  await loadBudgets();loadCatNames();loadNoAvg();loadLayout();mzLoad();
   loadUploads();
   if(!all.length){$("out").hidden=true;$("seg").hidden=true;budgets([],[]);$("fname").textContent="No saved transactions yet. Upload your first CSV above.";return}
   S.raw=all.map(function(x){var p=x.txn_date.split("-");return{date:new Date(+p[0],p[1]-1,+p[2]),desc:x.description,amt:Number(x.amount),sid:x.upload_id||"none",tid:String(x.id)}});
@@ -1507,7 +1537,7 @@ function drawMonzo(){B.hh=B.hh||hhLoad();var edit=!!B.he,d=B.hh;
   d.groups.forEach(function(g){var v=hhSum(g.items,"Monzo");if(v>0){tot+=v;cards.push(bc(g.name,v,0,hhColor(g.name),{mz:1,sub:"a month on Monzo",left:""}))}});
   if(tot)cards.unshift(bc("Planned on Monzo",tot,0,"blue",{mz:1,sum:1,sub:"a month",left:""}));
   $("b-mz").innerHTML=cards.length?cards.join(""):'<p class="note">Nothing planned on Monzo yet. Tap Edit budget to add your monthly amounts.</p>';
-  drawSheet(edit,B.he||B.hh)}
+  drawSheet(edit,B.he||B.hh);mzDraw(cards)}
 function srcCell(it,edit,g,i){return edit?'<select data-h="s" data-s="'+esc(it.s)+'" data-g="'+g+'" data-i="'+i+'" aria-label="Source">'+HH_SRC.map(function(o){return'<option'+(o===it.s?" selected":"")+">"+o+"</option>"}).join("")+"</select>":'<span class="hh-src" data-s="'+esc(it.s)+'">'+esc(it.s)+"</span>"}
 function drawSheet(edit,d){var c=hhCalc(d),col=function(n){return(PAL[hhColor(n)]||PAL.blue)[1]};
   var secs=d.groups.map(function(g,gi){
@@ -1612,7 +1642,7 @@ async function saveBudgets(){
   }catch(e){m.textContent="Could not save: "+(e.message||e);var b=$("bsave");if(b)b.disabled=false}}
 
 $("out").parentNode.insertBefore($("upsec"),$("out"));
-window.addEventListener("beforeunload",function(e){if(S.preview){e.preventDefault();e.returnValue=""}});
+window.addEventListener("beforeunload",function(e){if(S.preview||M.pend){e.preventDefault();e.returnValue=""}});
 S.view="stmt";try{var sv=localStorage.getItem("view");if(sv==="month"||sv==="stmt")S.view=sv}catch(e){}
 function setView(v,save){S.view=v;S.fm=null;S.bm=null;if(save){try{localStorage.setItem("view",v)}catch(e){}}
   document.querySelectorAll("#seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});
@@ -1667,6 +1697,157 @@ $("rnsave").onclick=function(){
     $("rnmsg").textContent="Every category needs its own name. Fix the outlined boxes.";return}
   CUSTOM=cu;rebuildCats();CN=N;saveCatNames();$("rn").close();
   if(S.raw.length)render();if(!$("bform").hidden&&E)openEditor()};
+
+/* ---------- Analyser layout: reorder and hide sections ---------- */
+var LAY_DEF=[["uploads","Your statements"],["summary","Total and summary"],["budgets","Budgets"],["categories","Spending by category"],["months","Month by month"],["merchants","Biggest merchants, payments and credits"],["subs","Subscriptions and regular payments"],["tx","Transactions"]];
+var LAY={order:[],hidden:[]},LAYEL={};
+(function(){$("out").insertBefore($("upsec"),$("out").firstChild);
+  var p=function(id){return $(id).closest(".panel")};
+  LAYEL={uploads:$("upsec"),summary:p("total"),budgets:$("budsec"),categories:p("donut"),months:p("months"),merchants:p("merch"),subs:$("subsec"),tx:$("txsec")}})();
+function layClean(v){var ids=LAY_DEF.map(function(x){return x[0]}),o=[];
+  ((v&&Array.isArray(v.order))?v.order:[]).forEach(function(i){if(ids.indexOf(i)>=0&&o.indexOf(i)<0)o.push(i)});
+  ids.forEach(function(i,n){if(o.indexOf(i)<0)o.splice(n,0,i)});
+  return{order:o,hidden:((v&&Array.isArray(v.hidden))?v.hidden:[]).filter(function(i){return ids.indexOf(i)>=0})}}
+function applyLayout(){LAY.order.forEach(function(id){var el=LAYEL[id];$("out").appendChild(el);
+    el.classList.toggle("lay-off",LAY.hidden.indexOf(id)>=0&&!(S.preview&&id==="merchants"))})}
+function loadLayout(){var v=null,u=USER?USER.id:"";try{v=USER.user_metadata.analyser_layout}catch(e){}
+  if(!v){try{v=JSON.parse(localStorage.getItem("layout:"+u)||"null")}catch(e){}}
+  LAY=layClean(v);applyLayout()}
+var layTimer=null;
+function saveLayout(){applyLayout();if(!USER)return;var out={order:LAY.order.slice(),hidden:LAY.hidden.slice()};
+  try{localStorage.setItem("layout:"+USER.id,JSON.stringify(out))}catch(e){}
+  clearTimeout(layTimer);layTimer=setTimeout(function(){sb.auth.updateUser({data:{analyser_layout:out}}).catch(function(){})},600)}
+function layDraw(){var name={};LAY_DEF.forEach(function(x){name[x[0]]=x[1]});
+  $("laybody").innerHTML='<p class="note">Move sections up or down, and untick any you don’t want to see. Nothing is deleted.</p>'+LAY.order.map(function(id,i){var off=LAY.hidden.indexOf(id)>=0,n=esc(name[id]);
+    return'<div class="layrow'+(off?" off":"")+'"><label><input type="checkbox" data-lay="show" data-id="'+id+'"'+(off?"":" checked")+'><span>'+n+'</span></label><button type="button" class="btn ghost sm" data-lay="up" data-id="'+id+'" aria-label="Move '+n+' up"'+(i?"":" disabled")+'>&#8593;</button><button type="button" class="btn ghost sm" data-lay="down" data-id="'+id+'" aria-label="Move '+n+' down"'+(i<LAY.order.length-1?"":" disabled")+'>&#8595;</button></div>'}).join("")}
+$("laybtn").onclick=function(){layDraw();$("lay").showModal()};
+$("layx").onclick=$("laydone").onclick=function(){$("lay").close()};
+$("layreset").onclick=function(){LAY=layClean(null);saveLayout();layDraw()};
+$("laybody").addEventListener("click",function(e){var b=e.target.closest("button[data-lay]");if(!b)return;
+  var id=b.dataset.id,d=b.dataset.lay,i=LAY.order.indexOf(id),j=i+(d==="up"?-1:1);if(j<0||j>=LAY.order.length)return;
+  LAY.order.splice(i,1);LAY.order.splice(j,0,id);saveLayout();layDraw();
+  var f=$("laybody").querySelector('button[data-lay="'+d+'"][data-id="'+id+'"]');if(f&&!f.disabled)f.focus()});
+$("laybody").addEventListener("change",function(e){var t=e.target;if(t.dataset.lay!=="show")return;
+  LAY.hidden=LAY.hidden.filter(function(i){return i!==t.dataset.id});if(!t.checked)LAY.hidden.push(t.dataset.id);saveLayout();layDraw()});
+LAY=layClean(null);
+
+/* ---------- Monzo statement (own tables and state: never feeds the Analyser) ---------- */
+var M={saved:[],pend:null,rules:{},m:null,all:false,ready:true,seq:0};
+var MZ_NONE="__none",MZ_SKIP="__ignore";
+function mzKey(n){return String(n).toLowerCase().replace(/[0-9#*]+/g," ").replace(/\s+/g," ").trim().slice(0,80)||String(n).toLowerCase().slice(0,80)}
+function mzReset(){M.seq++;M.saved=[];M.pend=null;M.rules={};M.m=null;M.all=false;M.ready=true;$("mz-savebar").hidden=true;$("mz-err").textContent="";$("mz-status").textContent=""}
+function mzSetupMsg(e){var t=(e&&(e.message||""))+" "+((e&&e.code)||"");
+  return/PGRST205|42P01|does not exist|schema cache/i.test(t)?"One-time setup needed before Monzo statements can be saved: run schema-monzo.sql in the Supabase SQL Editor, then reload this page.":"Could not reach your Monzo history: "+((e&&e.message)||e)}
+async function mzPages(table,cols,order){var all=[],from=0;
+  for(;;){var r=await sb.from(table).select(cols).order(order).range(from,from+999);if(r.error)throw r.error;all=all.concat(r.data);if(r.data.length<1000)return all;from+=1000}}
+async function mzLoad(){var seq=++M.seq;
+  try{var tx=await mzPages("monzo_transactions","txn_id,txn_date,name,amount,txn_type,monzo_category","txn_id"),ru=await mzPages("monzo_rules","key,target","key");
+    if(seq!==M.seq)return;
+    M.saved=tx.map(function(x){return{id:x.txn_id,date:x.txn_date,name:x.name,amt:Number(x.amount),type:x.txn_type||"",mcat:x.monzo_category||""}});
+    M.rules={};ru.forEach(function(x){M.rules[x.key]=x.target});M.ready=true;if(!M.pend)$("mz-err").textContent=""}
+  catch(e){if(seq!==M.seq)return;M.ready=false;$("mz-err").textContent=mzSetupMsg(e)}
+  if(B.acct==="monzo")drawBudget()}
+
+function mzParse(text){
+  var rows=parseCSV(text);if(!rows.length)throw new Error("That file is empty.");
+  var h=rows[0].map(function(x){return x.trim().toLowerCase()}),ix=function(n){return h.indexOf(n)};
+  var iD=ix("date"),iN=ix("name"),iA=ix("amount"),iOut=ix("money out"),iIn=ix("money in"),iId=ix("transaction id"),iT=ix("type"),iC=ix("category"),iDs=ix("description");
+  if(iN<0)iN=iDs;
+  if(iD<0||iN<0||(iA<0&&iOut<0))throw new Error("I couldn’t read this as a Monzo statement. Use the CSV export from the Monzo app, not the PDF.");
+  var out=[],seen={};
+  rows.slice(1).forEach(function(r){
+    var dt=pdate(r[iD]||"","dmy"),amt=iA>=0?pnum(r[iA]):NaN;
+    if(isNaN(amt)&&iOut>=0){var o=pnum(r[iOut]),n=pnum(r[iIn]);if(!isNaN(o))amt=-Math.abs(o);else if(!isNaN(n))amt=Math.abs(n)}
+    var name=String(r[iN]||(iDs>=0?r[iDs]:"")||(iT>=0?r[iT]:"")||"").replace(/\s+/g," ").trim();
+    if(!dt||isNaN(dt)||isNaN(amt)||!amt||!name)return;
+    var date=iso(dt),id=iId>=0?String(r[iId]||"").trim():"";
+    if(!id){var base=date+"|"+name+"|"+amt.toFixed(2);seen[base]=(seen[base]||0)+1;id=base+"|"+seen[base]}
+    out.push({id:id.slice(0,200),date:date,name:name.slice(0,200),amt:amt,type:iT>=0?String(r[iT]||"").slice(0,60):"",mcat:iC>=0?String(r[iC]||"").slice(0,60):""})});
+  if(!out.length)throw new Error("No transactions found in that file.");
+  return out}
+function mzReadFile(f){if(!f)return;var r=new FileReader();r.onload=function(){
+    $("mz-err").textContent="";
+    try{M.pend={rows:mzParse(r.result),file:f.name};M.m=null;M.all=false;$("mz-savebar").hidden=false;$("mz-status").textContent="";
+      $("mz-smsg").textContent="Preview only: "+M.pend.rows.length+" rows from "+f.name+". Check it looks right, then save.";
+      if(!M.ready)$("mz-err").textContent="You can preview this file, but run schema-monzo.sql in Supabase (then reload) before saving."}
+    catch(e){$("mz-err").textContent=e.message}
+    drawBudget()};r.readAsText(f)}
+
+/* Where a payment counts: your saved choice first, then a best guess from the name and Monzo's category. */
+var MZ_GUESS=[["Household",/mortgage|council|life ins|home ins|british gas|octopus|\bovo\b|e\.?on\b|\bedf\b|energy|electric|water|firstport|tv licen|\bsky\b|\bbt\b|clean/],
+  ["Subscriptions",/apple|giffgaff|\bo2\b|vodafone|\bee\b|hayu|oura|netflix|spotify|disney|prime/],
+  ["Cars",/qashqai|car ins|dvla|vehicle tax|petrol|\bshell\b|\bbp\b|\besso\b|texaco|parking|kwik fit|halfords/],
+  ["Personal care",/barber|haircut|hairdress|contact lens|\bgym\b|puregym|boots|superdrug/],
+  ["Groceries",/tesco|sainsbury|\basda\b|\baldi\b|\blidl\b|morrisons|waitrose|co-?op\b|iceland|ocado|m&s (simply )?food/]];
+function mzGuess(t,groups){var low=t.name.toLowerCase(),find=function(n){var g=groups.find(function(x){return x.name.trim().toLowerCase()===n.toLowerCase()});return g?g.name:null};
+  for(var i=0;i<groups.length;i++){var it=groups[i].items;for(var j=0;j<it.length;j++){var w=it[j].n.trim().toLowerCase();
+    if(it[j].s==="Monzo"&&w.length>=3&&(" "+low.replace(/[^a-z0-9]+/g," ")+" ").indexOf(" "+w.replace(/[^a-z0-9]+/g," ").trim()+" ")>=0)return groups[i].name}}
+  for(var k=0;k<MZ_GUESS.length;k++)if(MZ_GUESS[k][1].test(low)&&find(MZ_GUESS[k][0]))return find(MZ_GUESS[k][0]);
+  var c=t.mcat.toLowerCase();
+  return(c==="groceries"&&find("Groceries"))||(c==="transport"&&find("Cars"))||(c==="personal care"&&find("Personal care"))||MZ_NONE}
+function mzTarget(t,groups){
+  var r=M.rules[mzKey(t.name)];
+  if(r&&r!==MZ_NONE&&r!==MZ_SKIP&&!groups.some(function(g){return g.name===r}))r=null;
+  if(r)return r;
+  if(/pot transfer/i.test(t.type)||/^(savings|transfers|income)$/i.test(t.mcat)||/american express|\bamex\b/i.test(t.name))return MZ_SKIP;
+  /* money in is only taken off spending when it is a card refund */
+  if(t.amt>0&&!/card/i.test(t.type))return MZ_SKIP;
+  return mzGuess(t,groups)}
+function mzAll(){var by={};M.saved.forEach(function(t){by[t.id]=t});if(M.pend)M.pend.rows.forEach(function(t){by[t.id]=t});
+  return Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
+
+function mzDraw(planCards){
+  var d=B.hh,groups=d.groups,tx=mzAll(),has=tx.length>0,r2=function(n){return Math.round(n*100)/100};
+  $("mz-m").hidden=$("mz-ml").hidden=!has;$("mz-plan").hidden=has;$("mz-detail").hidden=!has;
+  if(!has){$("mz-note").textContent="These are your planned monthly amounts. Upload a statement to see whether you’re over or under.";return}
+  var by={},ms=[];
+  tx.forEach(function(t){var k=t.date.slice(0,7);if(!by[k]){by[k]={};ms.push(k)}t.to=mzTarget(t,groups);
+    if(t.to!==MZ_SKIP)by[k][t.to]=(by[k][t.to]||0)-t.amt});
+  ms.sort();
+  if(!M.m||(M.m!=="avg"&&ms.indexOf(M.m)<0))M.m=ms[ms.length-1];
+  var avg=M.m==="avg";
+  $("mz-m").innerHTML='<option value="avg"'+(avg?" selected":"")+'>Monthly average (all so far)</option>'+ms.slice().reverse().map(function(m){return'<option value="'+m+'"'+(m===M.m?" selected":"")+">"+mlabel(m)+"</option>"}).join("");
+  var val=function(g){return r2(avg?ms.reduce(function(a,m){return a+(by[m][g]||0)},0)/ms.length:(by[M.m][g]||0))};
+  var ts=0,tb=0,cards=[],plan={};
+  groups.forEach(function(g){var bd=hhSum(g.items,"Monzo");plan[g.name]=r2((plan[g.name]||0)+bd)});
+  var names=Object.keys(plan).filter(function(n){return plan[n]||val(n)});
+  names.forEach(function(n){var v=val(n),bd=plan[n];ts+=v;tb+=bd;
+    cards.push(bc(n,v,bd,hhColor(n),{sub:bd?"of "+gbp0.format(bd):"spent",left:!bd?"Nothing budgeted on Monzo":v>bd?'<span class="up">'+gbp0.format(v-bd)+" over</span>":gbp0.format(bd-v)+" left"}))});
+  var none=val(MZ_NONE);ts=r2(ts+none);tb=r2(tb);
+  if(none)cards.push(bc("Not in budget",none,0,"blue",{extra:1,tag:"Check",sub:"spent",left:"Assign these in the list below"}));
+  cards.unshift(bc("All Monzo spending",ts,tb,"blue",{sum:1,sub:"of "+gbp0.format(tb),left:!tb?"No Monzo budget set":ts>tb?'<span class="up">'+gbp0.format(ts-tb)+" over</span>":gbp0.format(tb-ts)+" under"}));
+  $("b-mz").innerHTML=cards.join("");
+  var last=tx[0].date.split("-"),lastTxt=new Date(+last[0],last[1]-1,+last[2]).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+  $("mz-note").textContent="Budgets are the items marked Monzo in your full budget. Your statements run up to "+lastTxt+", so the first and latest months may be partial.";
+  var cols=names.concat([MZ_NONE]),cell=function(v,bd){var o=bd&&r2(v)>bd;return'<td class="n'+(o?" ovr up":"")+'">'+(v?gbp0.format(v):"–")+"</td>"};
+  $("mz-tab").innerHTML='<thead><tr><th>Group</th><th class="n">Budget</th>'+ms.map(function(m){return'<th class="n">'+mlabel(m)+"</th>"}).join("")+"</tr></thead><tbody>"+
+    cols.map(function(n){var bd=n===MZ_NONE?0:plan[n];return"<tr><td>"+esc(n===MZ_NONE?"Not in budget":n)+'</td><td class="n">'+(bd?gbp0.format(bd):"–")+"</td>"+ms.map(function(m){return cell(by[m][n]||0,bd)}).join("")+"</tr>"}).join("")+
+    '<tr><td><b>Total</b></td><td class="n">'+gbp0.format(tb)+"</td>"+ms.map(function(m){return cell(cols.reduce(function(a,n){return a+(by[m][n]||0)},0),tb)}).join("")+"</tr></tbody>";
+  var list=tx.filter(function(t){return avg||t.date.slice(0,7)===M.m});
+  list.sort(function(a,b){return(a.to===MZ_NONE?0:1)-(b.to===MZ_NONE?0:1)||(a.date<b.date?1:a.date>b.date?-1:0)});
+  var opts=Object.keys(plan).map(function(n){return[n,n]}).concat([[MZ_NONE,"Not in budget"],[MZ_SKIP,"Ignore"]]);
+  $("mz-tx").innerHTML=(M.all?list:list.slice(0,40)).map(function(t){var p=t.date.split("-");
+    return"<tr><td>"+new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+"</td><td>"+esc(t.name)+'</td><td><select data-key="'+esc(mzKey(t.name))+'" aria-label="Counts towards, '+esc(t.name)+'">'+opts.map(function(o){return'<option value="'+esc(o[0])+'"'+(o[0]===t.to?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+'</select></td><td class="n'+(t.amt>0?" cr":"")+'">'+(t.amt>0?"+":"")+gbp.format(Math.abs(t.amt))+"</td></tr>"}).join("");
+  $("mz-more").hidden=M.all||list.length<=40;$("mz-more").textContent="Show all "+list.length}
+
+$("mz-file").onchange=function(){mzReadFile(this.files[0]);this.value=""};
+["dragenter","dragover"].forEach(function(n){$("mz-drop").addEventListener(n,function(){$("mz-drop").classList.add("over")})});
+["dragleave","drop"].forEach(function(n){$("mz-drop").addEventListener(n,function(){$("mz-drop").classList.remove("over")})});
+$("mz-m").onchange=function(){M.m=this.value;M.all=false;drawBudget()};
+$("mz-more").onclick=function(){M.all=true;drawBudget()};
+$("mz-tx").addEventListener("change",async function(e){var s=e.target.closest("select[data-key]");if(!s)return;
+  var k=s.dataset.key,v=s.value;M.rules[k]=v;drawBudget();
+  if(!USER||!M.ready)return;
+  var r=await sb.from("monzo_rules").upsert({key:k,target:v},{onConflict:"user_id,key"});if(r.error)$("mz-err").textContent=mzSetupMsg(r.error)});
+$("mz-discard").onclick=function(){M.pend=null;M.m=null;$("mz-savebar").hidden=true;$("mz-err").textContent="";drawBudget()};
+$("mz-save").onclick=async function(){
+  var b=this,m=$("mz-smsg");if(!M.pend)return;b.disabled=true;m.textContent="Saving...";
+  try{var rows=M.pend.rows.map(function(t){return{txn_id:t.id,txn_date:t.date,name:t.name,amount:t.amt,txn_type:t.type,monzo_category:t.mcat}}),added=0;
+    for(var i=0;i<rows.length;i+=500){var r=await sb.from("monzo_transactions").upsert(rows.slice(i,i+500),{onConflict:"user_id,txn_id",ignoreDuplicates:true}).select("txn_id");if(r.error)throw r.error;added+=r.data.length}
+    var skipped=rows.length-added;M.pend=null;$("mz-savebar").hidden=true;$("mz-err").textContent="";await mzLoad();
+    $("mz-status").textContent="Saved "+added+" new Monzo transactions"+(skipped?" ("+skipped+" were already saved)":"")+"."}
+  catch(e){m.textContent=mzSetupMsg(e)}
+  b.disabled=false};
 
 /* ---------- Collapsible sections ---------- */
 var UNITS=[],COLL={},OPEN0=["Budgets","Your statements","Spending by category"];try{COLL=JSON.parse(localStorage.getItem("collapsed2")||"{}")||{}}catch(e){}
