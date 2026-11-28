@@ -318,19 +318,26 @@ h2.is-collapsed,.top.is-collapsed h2,#budsec .top.is-collapsed h2{margin-bottom:
 #bform input[type=checkbox]{width:20px;height:20px;min-height:0;max-width:none;accent-color:var(--accent)}
 .ccomb{width:180px!important;min-height:32px!important;padding:4px 12px!important}
 .oa{margin-top:32px}.catlist{display:block;color:var(--muted);font-size:13px;line-height:1.3;font-weight:400}
-#rn,#lay{width:min(520px,calc(100% - 32px));max-height:min(90vh,800px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 8px 32px rgba(0,0,0,.25)}
-#rn[open],#lay[open]{display:flex;flex-direction:column}
-#rn::backdrop,#lay::backdrop{background:rgba(32,33,36,.6)}
+#rn,
+#lay-dlg{width:min(520px,calc(100% - 32px));max-height:min(90vh,800px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 8px 32px rgba(0,0,0,.25)}
+#rn[open],
+#lay-dlg[open]{display:flex;flex-direction:column}
+#rn::backdrop,
+#lay-dlg::backdrop{background:rgba(32,33,36,.6)}
 #rnbody{flex:1 1 auto;overflow:auto;padding:0 24px 8px}
 .rnrow{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px}
 .rnrow i{display:block;width:16px;height:16px;border-radius:4px}
-#rn input[type=text]{width:100%;min-height:40px;padding:8px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
-#rn input.bad{border-color:#FF383C}
-@media(max-width:600px){#rn .chead,#rnbody,#rn .cfoot{padding-left:16px;padding-right:16px}}
-#rn input[type=color]{width:40px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+#rn input[type=text],
+#lay-dlg input[type=text]{width:100%;min-height:40px;padding:8px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+#rn input.bad,
+#lay-dlg input.bad{border-color:#FF383C}
+@media(max-width:600px){#rn .chead,#lay-dlg .chead,#rnbody,#rn .cfoot,#lay-dlg .cfoot{padding-left:16px;padding-right:16px}}
+#rn input[type=color],
+#lay-dlg input[type=color]{width:40px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
 .rncu{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;align-items:center;margin-bottom:16px}
 .rncu .kw{grid-column:2}
-#rn h3{margin:24px 0 12px;font-size:18px;line-height:1.3}
+#rn h3,
+#lay-dlg h3{margin:24px 0 12px;font-size:18px;line-height:1.3}
 /* leave categories out of averages */
 .avgbox{margin-top:32px}
 .avgh{font-size:16px;font-weight:600;margin:0 0 4px}
@@ -388,7 +395,8 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
   th,td{padding:10px 12px}
   #mtab th:nth-child(n+4):nth-child(-n+6),#mtab td:nth-child(n+4):nth-child(-n+6){display:none}
   #subtab th:nth-child(2),#subtab td:nth-child(2),#subtab th:nth-child(4),#subtab td:nth-child(4),#subtab th:nth-child(5),#subtab td:nth-child(5){display:none}
-  #btab th:first-child,#btab td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;max-width:150px;white-space:normal}
+  #btab th:first-child,
+  #mztab th:first-child,#btab td:first-child,#mztab td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;max-width:150px;white-space:normal}
   table select{font-size:16px}
   select{min-height:44px}
   /* transactions: one card per transaction instead of four squeezed columns */
@@ -420,7 +428,7 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
   .bcats{grid-template-columns:1fr}
   .bcats select{width:100%;max-width:none}
   /* dialogs fill the screen width */
-  #calc,#rn,#lay{width:calc(100% - 16px);min-width:0;max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px}
+  #calc,#rn,#lay-dlg{width:calc(100% - 16px);min-width:0;max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px}
   #csum{gap:8px 20px}
   .cbtns .btn{flex:1 1 auto}
   .cbtns .sp{display:none}
@@ -491,9 +499,10 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
   #bform td:nth-child(6) .btn{width:100%}
   #bform input:not([type=radio]):not([type=checkbox]){max-width:none}
   /* dialogs: bottom sheets that always fit the visible height */
-  #calc,#rn,#lay{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;overscroll-behavior:contain}
+  #calc,#rn,#lay-dlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;overscroll-behavior:contain}
   #calc{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
-  #rn,#lay{max-height:calc(100dvh - 16px)}
+  #rn,
+  #lay-dlg{max-height:calc(100dvh - 16px)}
   .chead{padding:12px 16px 4px}
   .chead h2{font-size:20px}
   #calcbody,#rnbody{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -517,7 +526,7 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
 }
 /* short landscape phones: dialogs use the whole screen */
 @media(max-height:480px) and (max-width:900px){
-  #calc,#rn,#lay{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  #calc,#rn,#lay-dlg{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
   .cfoot .note{display:none}
 }
 /* ---------- Spending tracker: its own page, separate from the analyser ---------- */
@@ -531,7 +540,7 @@ body[data-view="analyser"] #trk{display:none}
 .t-ic{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;display:grid;place-items:center}
 .t-ic:hover{background:var(--soft);color:var(--ink)}
 .t-ic:disabled{opacity:.3;cursor:default;background:transparent;color:var(--muted)}
-#trk button:focus-visible,#bud button:focus-visible,#b-mzd button:focus-visible,#b-mzd input:focus-visible,#tabbar button:focus-visible,#t-tx button:focus-visible,#t-cat button:focus-visible,#t-tx input:focus-visible,#t-cat input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#trk button:focus-visible,#bud button:focus-visible,#b-mzd button:focus-visible,#b-mzd input:focus-visible,#tabbar button:focus-visible,#t-tx button:focus-visible,#mz-dlg button:focus-visible,#t-cat button:focus-visible,#t-tx input:focus-visible,#mz-dlg input:focus-visible,#t-cat input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .t-money:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 #trk .t-month{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 16px}
 #trk .t-month strong{min-width:210px;text-align:center;font-size:17px;font-weight:600}
@@ -544,7 +553,7 @@ body[data-view="analyser"] #trk{display:none}
 :root[data-theme="dark"] .t-big.over{color:#FF4245}
 .t-hs{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin-top:14px;line-height:1.5}
 .t-hsf{flex-basis:100%}
-#trk,#bud,#t-tx,#t-cat,#b-mzd{letter-spacing:.01em}
+#trk,#bud,#t-tx,#mz-dlg,#t-cat,#b-mzd{letter-spacing:.01em}
 .t-amt strong,.t-ramt,.bt-amt strong{letter-spacing:.01em!important}
 .bt-amt,.bt-left{letter-spacing:.01em}
 .t-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
@@ -589,8 +598,11 @@ body[data-view="analyser"] #trk{display:none}
 .t-tab[aria-current="page"]{background:var(--soft);color:var(--accent)}
 .t-ico{display:grid;place-items:center;font-size:18px}
 /* sheets */
-#t-tx,#t-cat,#b-mzd{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 8px 32px rgba(0,0,0,.25);overflow:auto;overscroll-behavior:contain}
-#t-tx::backdrop,#t-cat::backdrop,#b-mzd::backdrop{background:rgba(32,33,36,.6)}
+#t-tx,
+/* sheets */
+#mz-dlg,#t-cat,#b-mzd{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 8px 32px rgba(0,0,0,.25);overflow:auto;overscroll-behavior:contain}
+#t-tx::backdrop,
+#mz-dlg::backdrop,#t-cat::backdrop,#b-mzd::backdrop{background:rgba(32,33,36,.6)}
 .t-dh{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 0 20px}
 .t-dh h3{margin:0;font-size:20px;line-height:1.3}
 .t-df{display:grid;gap:16px;padding:8px 20px 20px}
@@ -630,8 +642,10 @@ body[data-view="analyser"] #trk{display:none}
   #trk,#bud{padding-top:12px}
   #trk .t-title,#bud .t-title{font-size:24px}
   .t-big{font-size:40px}
-  #t-tx,#t-cat,#b-mzd{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
-  #t-tx[open],#t-cat[open],#b-mzd[open]{display:flex;flex-direction:column}
+  #t-tx,
+  #mz-dlg,#t-cat,#b-mzd{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
+  #t-tx[open],
+  #mz-dlg[open],#t-cat[open],#b-mzd[open]{display:flex;flex-direction:column}
   .t-df{flex:1 1 auto;display:flex;flex-direction:column;gap:16px;padding-bottom:0}
   .t-btns{margin-top:auto;position:sticky;bottom:0;z-index:1;background:var(--bg);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}
 }
@@ -718,8 +732,10 @@ main:has(#out:not([hidden])) .sub{display:none}
 .bc-left .up{font-weight:600;color:#FF383C}
 :root[data-theme="dark"] .bc.over .bc-bar i{background:#FF4245}
 :root[data-theme="dark"] .bc-left .up{color:#FF4245}
-#b-more{margin-top:24px}
-#b-more summary{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;cursor:pointer}
+#b-more,
+#mz-more{margin-top:24px}
+#b-more summary,
+#mz-more summary{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;cursor:pointer}
 #b-mzfields{display:grid;gap:16px}
 #b-mzd .t-money input{border:0;border-radius:0;background:transparent;min-height:44px;padding:0;font-size:18px;font-weight:500}
 @media(max-width:600px){
@@ -839,7 +855,7 @@ h3{font-size:17px;font-weight:600;line-height:1.3}
 /* grouped cards */
 .panel,#upsec,#budsec{background:var(--surface);border:0;border-radius:20px;padding:24px;margin-top:20px}
 .panel.all-collapsed{padding:4px 24px!important}
-.t-card,.t-hero,.hh-sec,.bc,.bcard,.b-acct button,#b-more{background:var(--surface);border:0;border-radius:20px}
+.t-card,.t-hero,.hh-sec,.bc,.bcard,.b-acct button,#b-more,#mz-more{background:var(--surface);border:0;border-radius:20px}
 .t-hero{padding:24px;border-radius:24px}
 .t-card.on{box-shadow:0 0 0 2px var(--accent)}
 .bc.sum{background:var(--tint)}.bc.extra{border:1px dashed var(--line)}
@@ -849,8 +865,9 @@ h3{font-size:17px;font-weight:600;line-height:1.3}
 .hh-sum{background:var(--surface)}
 .b-acct button{box-shadow:none}
 .b-acct button[aria-checked="true"]{box-shadow:0 0 0 2px var(--bc);background:var(--surface)}
-#b-more{padding:0 20px 12px;margin-top:24px}
-.heat td.c,.heat th:first-child,#btab th:first-child,#btab td:first-child{background:var(--surface)}
+#b-more,
+#mz-more{padding:0 20px 12px;margin-top:24px}
+.heat td.c,.heat th:first-child,#btab th:first-child,#mztab th:first-child,#btab td:first-child,#mztab td:first-child{background:var(--surface)}
 .tile{border-radius:14px}
 .m.on,.row.on,.mrow.on,.mrow:hover,.row:hover{background:var(--soft)}
 th,td,.merch,.t-row,.hh-row,.hh-cols{border-color:var(--line)}
@@ -877,11 +894,11 @@ th,td,.merch,.t-row,.hh-row,.hh-cols{border-color:var(--line)}
 .t-ic:disabled,#trk .t-ic:disabled{color:var(--muted);opacity:.4}
 .t-dh .t-ic,.chead .cx{background:var(--soft);color:var(--muted);width:32px;height:32px;margin-right:12px}
 /* fields */
-input[type=search],select,.authcard input,#bform input:not([type=radio]):not([type=checkbox]),#calc input[type=text],#rn input[type=text],.t-df input[type=text],.t-df input[type=date],.hh-edit input,.hh-edit select:not([data-s]),.t-money{background:var(--soft);border:1px solid transparent;border-radius:12px;color:var(--ink)}
+input[type=search],select,.authcard input,#bform input:not([type=radio]):not([type=checkbox]),#calc input[type=text],#rn input[type=text],#lay-dlg input[type=text],.t-df input[type=text],.t-df input[type=date],.hh-edit input,.hh-edit select:not([data-s]),.t-money{background:var(--soft);border:1px solid transparent;border-radius:12px;color:var(--ink)}
 input[type=search]{padding-left:16px;font-size:17px}
 select{border-radius:10px}
 .t-money{border:0}
-#calc input.bad,#rn input.bad,.hh-edit input.bad{border-color:var(--red)}
+#calc input.bad,#rn input.bad,#lay-dlg input.bad,.hh-edit input.bad{border-color:var(--red)}
 a,.t-warn button{color:var(--accent)}
 /* segmented control and tab strip */
 .seg{padding:2px;gap:0;border-radius:10px;background:var(--soft)}
@@ -891,8 +908,8 @@ a,.t-warn button{color:var(--accent)}
 @media(max-width:720px){#tabbar{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line)}.t-tab{font-size:10px;font-weight:500}.t-tab[aria-current="page"]{color:var(--accent)}.t-fabtab .t-ico{box-shadow:0 2px 8px rgba(0,136,255,.35)}}
 /* bars and sheets */
 main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,transparent)}
-#calc,#rn,#lay,#t-tx,#t-cat,#b-mzd{background:var(--sheet);border:0;border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
-#calc::backdrop,#rn::backdrop,#lay::backdrop,#t-tx::backdrop,#t-cat::backdrop,#b-mzd::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#calc,#rn,#lay-dlg,#t-tx,#mz-dlg,#t-cat,#b-mzd{background:var(--sheet);border:0;border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.3)}
+#calc::backdrop,#rn::backdrop,#lay-dlg::backdrop,#t-tx::backdrop,#mz-dlg::backdrop,#t-cat::backdrop,#b-mzd::backdrop{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .cfoot,.t-btns{background:var(--sheet)}
 .csec,.cfoot{border-color:var(--line)}
 #t-toast{background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--bg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -903,8 +920,8 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
   .panel.all-collapsed{padding:2px 16px!important}
   main .top h1,#trk .t-title,#bud .t-title{font-size:28px}
   .authcard{padding:24px}
-  #calc,#rn,#lay,#t-tx,#t-cat,#b-mzd{border-radius:24px 24px 0 0}
-  #calc::before,#rn::before,#lay::before,#t-tx::before,#t-cat::before,#b-mzd::before{content:"";display:block;flex:none;width:36px;height:5px;margin:6px auto 0;border-radius:3px;background:rgba(120,120,128,.4)}
+  #calc,#rn,#lay-dlg,#t-tx,#mz-dlg,#t-cat,#b-mzd{border-radius:24px 24px 0 0}
+  #calc::before,#rn::before,#lay-dlg::before,#t-tx::before,#mz-dlg::before,#t-cat::before,#b-mzd::before{content:"";display:block;flex:none;width:36px;height:5px;margin:6px auto 0;border-radius:3px;background:rgba(120,120,128,.4)}
 }
 
 /* Apple dark-mode system colours for rings and warnings */
@@ -917,19 +934,43 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 :root[data-theme="dark"] .t-warn{border-left-color:#FF9230}
 :root[data-theme="dark"] .ovr{background:color-mix(in srgb,#FF4245 18%,transparent)}
 
-/* ---------- analyser layout editor + Monzo statement ---------- */
-.lay-off{display:none!important}
-#laybody{overflow-y:auto;padding:0 24px 16px;min-height:0}
-.layrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.layrow label{flex:1;display:flex;align-items:center;gap:12px;min-height:40px;min-width:0;cursor:pointer}
-.layrow input{width:20px;height:20px;flex:none}
-.layrow.off label span{color:var(--muted)}
-.layrow .btn{width:44px;padding:0;flex:none}
-#mz-drop{margin-bottom:16px}
-#mz-tx select{max-width:220px}
-#b-monzo .tw{margin-top:8px}
-#b-monzo h3.b-sub{margin-top:28px}
-@media(max-width:600px){#laybody{padding:0 16px 12px}#mz-tx select{max-width:150px}#mz-tx td{padding-left:4px;padding-right:4px}}
+/* ---------- Customise layout (Analyser) ---------- */
+#lay{display:flex;flex-direction:column;margin-top:16px}
+#lay>*,#out>*{min-width:0}
+#out{display:contents}
+#lay .lay-off{display:none!important}
+#seg[hidden]~#laybtn{display:none!important}
+#lay-dlg{width:min(480px,calc(100% - 32px));max-height:min(90vh,760px);padding:0;color:var(--ink)}
+#lay-dlg[open]{display:flex;flex-direction:column}
+#lay-dlg .cintro{padding:0 24px}
+.lay-list{list-style:none;margin:8px 0 0;padding:0 24px;overflow:auto;flex:1 1 auto}
+.lay-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.lay-item:last-child{border-bottom:0}
+.lay-name{font-size:16px;overflow-wrap:anywhere}
+.lay-item.off .lay-name{color:var(--muted);text-decoration:line-through}
+.lay-show{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;font-size:14px;color:var(--muted);cursor:pointer}
+.lay-show input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.lay-item .t-ic{width:40px;height:40px;color:var(--accent)}
+.lay-item .t-ic:disabled{opacity:.3;cursor:default}
+.lay-foot{display:flex;align-items:center;gap:12px;padding:16px 24px 20px;border-top:1px solid var(--line);background:var(--sheet)}
+.lay-foot .sp{flex:1}
+@media(max-width:600px){#lay-dlg .cintro,.lay-list,.lay-foot{padding-left:16px;padding-right:16px}#lay-dlg{width:100%;max-width:100%;margin:auto 0 0}}
+
+/* ---------- Monzo on the Budget page ---------- */
+.mz-up{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 20px}
+.mz-up .note{margin:0;flex:1 1 240px}
+#b-mz .bc[data-mzg]{cursor:pointer}
+#b-mz .bc.on{box-shadow:0 0 0 2px var(--accent)}
+.mz-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0}
+.mz-tools input[type=search]{flex:1 1 220px;min-height:40px}
+.chip[data-mzf][aria-pressed="true"]{background:var(--tint);color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#mz-txsec .chips{margin-top:0}
+#mz-list{margin-top:4px}
+.mz-row.ign{opacity:.6}
+.mz-all{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);line-height:1.4}
+.mz-all input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}
+#mz-dlg .t-opt{min-height:40px}
+.mz-gap{margin-top:12px}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -950,10 +991,11 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 <div class="bar"><button class="btn ghost" id="sample" type="button">Try with sample data</button><span id="fname" class="note"></span></div>
 <div class="err" id="err" role="alert"></div>
 <div class="bar" id="savebar" hidden><button class="btn" id="save" type="button">Save to my history</button><button class="btn ghost" id="discard" type="button">Discard</button><span class="note" id="smsg"></span></div>
-<div class="viewbar"><div class="seg" id="seg" role="group" aria-label="View" hidden><button type="button" data-v="stmt" aria-pressed="true">By statement</button><button type="button" data-v="month" aria-pressed="false">Monthly</button></div><span style="flex:1"></span><button class="btn ghost" id="laybtn" type="button">Customise layout</button><button class="btn ghost" id="colall" type="button">Collapse all</button></div>
+<div class="viewbar"><div class="seg" id="seg" role="group" aria-label="View" hidden><button type="button" data-v="stmt" aria-pressed="true">By statement</button><button type="button" data-v="month" aria-pressed="false">Monthly</button></div><button class="btn ghost" id="colall" type="button">Collapse all</button><button class="btn ghost" id="laybtn" type="button"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Customise layout</button></div>
 
+<div id="lay">
 <div id="out" hidden>
-  <section class="panel">
+  <section class="panel" id="herosec">
     <div class="hero">
       <div><div class="note" id="range"></div><div class="big" id="total"></div><div class="note" id="tlabel" style="margin-top:8px"></div><label class="note" style="display:block;margin-top:16px"><input type="checkbox" id="net"> Take off payments and credits</label><div style="margin-top:20px"><button class="btn" id="xlsx" type="button">Download as Excel</button><span class="note" id="xmsg" style="margin-left:12px"></span></div></div>
       <div class="stats" id="stats"></div>
@@ -966,7 +1008,7 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
     <div class="b-grid" id="abcards"></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="catsec">
     <h2>Spending by category</h2>
     <div class="grid"><div id="donut"></div><div id="cats"></div></div>
     <div class="unusual" id="unusual" hidden></div>
@@ -975,7 +1017,7 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
     <div class="bar" style="margin-top:16px"><button class="btn ghost" id="rnbtn" type="button"><i class="fa-solid fa-pen" aria-hidden="true"></i><span>Edit categories</span></button></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="monthsec">
     <h2><span id="mh">Month by month</span></h2>
     <div class="ins" id="ins"></div>
     <div class="months" id="months"></div>
@@ -986,7 +1028,7 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
     <p class="note">Select a bar or row to filter the transactions below. The first and last periods in your data may be partial, so they can look lower than they really are.</p>
   </section>
 
-  <section class="panel two">
+  <section class="panel two" id="merchsec">
     <div><h2>Biggest merchants</h2><div id="merch"></div></div>
     <div><h2>Payments and credits</h2><div id="credits"></div>
       <label class="note" style="display:block;margin-top:14px"><input type="checkbox" id="flip"> Charges show as negative in my file (flip signs)</label></div>
@@ -1008,6 +1050,7 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 
 </div>
 <section class="panel" id="upsec" hidden><h2>Your statements</h2><div class="tw"><table><thead><tr><th>Uploaded</th><th>File</th><th>Period</th><th class="n">Rows in file</th><th class="n">New rows saved</th></tr></thead><tbody id="uprows"></tbody></table></div></section>
+</div>
 </main>
 <nav id="tabbar" aria-label="Pages" hidden>
 <button type="button" class="t-tab" data-v="tracker" aria-current="page"><span class="t-ico"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span><span>Tracker</span></button>
@@ -1040,19 +1083,21 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 <details id="b-more"><summary id="bh3">Month by month against budget</summary><div class="tw"><table id="btab"></table></div><p class="note" id="bavgnote" hidden></p></details>
 </div>
 <div id="b-monzo" hidden>
-<label class="drop" id="mz-drop"><b>Upload Monzo statement</b><span>Choose or drop your Monzo CSV export. It stays separate from the Analyser.</span><input type="file" id="mz-file" accept=".csv,text/csv"></label>
-<div class="err" id="mz-err" role="alert"></div>
-<div class="bar" id="mz-savebar" hidden><button class="btn" id="mz-save" type="button">Save to my history</button><button class="btn ghost" id="mz-discard" type="button">Discard</button><span class="note" id="mz-smsg"></span></div>
-<p class="note" id="mz-status" role="status"></p>
-<div class="b-bar"><label class="note" for="mz-m" id="mz-ml" hidden>Month</label><select id="mz-m" hidden></select><span class="note" id="mz-plan">Planned each month</span><span class="sp"></span><button class="btn ghost sm" id="b-mzedit" type="button">Edit budget</button></div>
+<div class="b-bar"><label class="note" for="mzm" id="mzml">Month</label><select id="mzm"></select><span class="sp"></span><button class="btn ghost sm" id="b-mzedit" type="button">Edit budget</button></div>
+<div class="mz-up"><button class="btn sm" id="mzup" type="button"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Upload Monzo statement</button><span class="note" id="mz-msg" role="status"></span></div>
+<input type="file" id="mzfile" accept=".csv,.txt,text/csv" hidden>
+<p class="note" id="mz-local" hidden></p>
+<p class="note" id="mz-empty" hidden>Upload the CSV export from the Monzo app and your spending will show up here against your planned Monzo amounts. Monzo statements are kept separate, so the Analyser stays Amex only.</p>
 <div class="b-grid" id="b-mz"></div>
-<p class="note" id="mz-note"></p>
-<div id="mz-detail" hidden>
-<h3 class="b-sub">Month by month against budget</h3><div class="tw"><table id="mz-tab"></table></div>
-<h3 class="b-sub">Monzo transactions</h3>
-<p class="note">Change where a payment counts and it applies to every payment with the same name. Choose Ignore for transfers between your own accounts.</p>
-<div class="tw"><table><thead><tr><th>Date</th><th>Name</th><th>Counts towards</th><th class="n">Amount</th></tr></thead><tbody id="mz-tx"></tbody></table></div>
-<div class="bar"><button class="btn ghost" id="mz-more" type="button" hidden>Show all</button></div>
+<p class="note" id="mz-note" hidden></p>
+<details id="mz-more" hidden><summary>Month by month against budget</summary><div class="tw"><table id="mztab"></table></div></details>
+<div id="mz-txsec" hidden>
+<h3 class="b-sub">Transactions</h3>
+<div class="chips" id="mz-chips"></div>
+<div class="mz-tools"><input type="search" id="mzq" placeholder="Search transactions" aria-label="Search Monzo transactions"><button class="btn ghost sm" id="mzadd" type="button">Add transaction</button></div>
+<div id="mz-list"></div>
+<div class="bar"><button class="btn ghost sm" id="mzmore" type="button" hidden>Show all</button><span class="note" id="mz-count"></span></div>
+<div class="bar"><button class="btn ghost sm t-danger" id="mzclear" type="button">Remove all Monzo transactions</button></div>
 </div>
 </div>
 <div id="b-full" hidden>
@@ -1082,11 +1127,26 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 </form>
 </dialog>
 <div id="t-toast" role="status" aria-live="polite"></div>
-<dialog id="lay" aria-labelledby="layh">
-<div class="chead"><h2 id="layh">Customise layout</h2><button class="cx" id="layx" type="button" aria-label="Close">&#10005;</button></div>
-<div id="laybody"></div>
-<div class="cfoot"><div class="cbtns"><button class="btn ghost" id="layreset" type="button">Reset</button><span class="sp"></span><button class="btn" id="laydone" type="button">Done</button></div></div>
+<dialog id="mz-dlg" aria-labelledby="mz-dh">
+<div class="t-dh"><h3 id="mz-dh">Edit transaction</h3><button type="button" class="t-ic" id="mz-dx" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+<form class="t-df" id="mz-form" novalidate>
+<label class="t-lab">Description<input id="mz-desc" type="text" maxlength="200" autocomplete="off"></label>
+<div class="t-lab"><span id="mz-kl">Type</span><div class="t-pick" id="mz-kind" role="radiogroup" aria-labelledby="mz-kl"><button type="button" class="t-opt" role="radio" data-k="out" aria-checked="true">Spent</button><button type="button" class="t-opt" role="radio" data-k="in" aria-checked="false">Money in</button></div></div>
+<label class="t-lab">Amount<span class="t-money"><span aria-hidden="true">£</span><input id="mz-amt" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00"></span></label>
+<label class="t-lab">Date<input id="mz-date" type="date"></label>
+<div class="t-lab"><span id="mz-gl">Budget group</span><div class="t-pick" id="mz-pick" role="radiogroup" aria-labelledby="mz-gl"></div></div>
+<label class="mz-all" id="mz-allw" hidden><input type="checkbox" id="mz-all" checked><span id="mz-alltxt"></span></label>
+<p class="t-err" id="mz-err" role="alert"></p>
+<div class="t-btns"><button type="button" class="btn ghost t-danger" id="mz-del" hidden>Delete</button><span class="sp"></span><button type="submit" class="btn">Save</button></div>
+</form>
 </dialog>
+<dialog id="lay-dlg" aria-labelledby="lay-h">
+<div class="chead"><h2 id="lay-h">Customise layout</h2><button class="cx" id="lay-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+<p class="cintro">Use the arrows to move a section up or down. Untick Show to hide the ones you don’t use often. Hidden sections are only tucked away, nothing is deleted.</p>
+<ul class="lay-list" id="lay-list"></ul>
+<div class="lay-foot"><button class="btn ghost" id="lay-reset" type="button">Reset</button><span class="sp"></span><button class="btn" id="lay-done" type="button">Done</button></div>
+</dialog>
+
 <dialog id="rn" aria-labelledby="rnh">
 <div class="chead"><h2 id="rnh">Edit categories</h2><button class="cx" id="rnx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
 <div id="rnbody"></div>
@@ -1150,7 +1210,6 @@ function load(text,name){
   var hi=rows.findIndex(function(r){return r.some(function(c){return /^\s*date/i.test(c)})&&r.some(function(c){return /amount|debit|credit/i.test(c)})});
   if(hi<0){$("err").textContent="I couldn’t find Date and Amount columns. Check this is the CSV download from Amex, not the PDF.";return}
   var h=rows[hi].map(function(x){return x.trim().toLowerCase()});
-  if(h.indexOf("money out")>=0||(h.indexOf("transaction id")>=0&&h.indexOf("emoji")>=0)){$("err").textContent="This looks like a Monzo statement. Upload it on the Budget page, under Monzo. The Analyser is for Amex only.";return}
   var iD=h.findIndex(function(x){return /^date/.test(x)});
   var iS=h.findIndex(function(x){return /^description/.test(x)});
   if(iS<0)iS=h.findIndex(function(x){return /merchant|details|payee|narrative/.test(x)});
@@ -1169,7 +1228,7 @@ function load(text,name){
   if(!raw.length){$("err").textContent="No transactions found in that file.";return}
   S.raw=raw;S.tover={};S.pend=null;S.flip=neg>pos;S.fc=null;S.fm=null;S.q="";S.all=false;
   $("flip").checked=false;$("q").value="";$("fname").textContent=name||"";
-  S.preview=true;S.file=name||"upload.csv";$("savebar").hidden=false;$("smsg").textContent="Preview only. Check it looks right (tick the flip box if charges show as negative), then save.";$("out").hidden=false;render();applyLayout();$("savebar").scrollIntoView({behavior:"smooth",block:"nearest"})}
+  S.preview=true;S.file=name||"upload.csv";$("savebar").hidden=false;$("smsg").textContent="Preview only. Check it looks right (tick the flip box if charges show as negative), then save.";$("out").hidden=false;render();$("savebar").scrollIntoView({behavior:"smooth",block:"nearest"})}
 
 function keyOf(d){return d.toUpperCase().replace(/[0-9#*\/]+/g," ").replace(/\s+/g," ").trim().split(" ").slice(0,2).join(" ")}
 function derive(){
@@ -1327,10 +1386,11 @@ $("more").onclick=function(){S.all=true;rows()};
 function readFile(f){if(!f)return;var r=new FileReader();r.onload=function(){load(r.result,f.name)};r.readAsText(f)}
 $("file").onchange=function(){readFile(this.files[0]);this.value=""};
 $("upbtn").onclick=function(){$("file").click()};
-["dragover","drop"].forEach(function(n){window.addEventListener(n,function(e){e.preventDefault();if(n==="drop"&&e.dataTransfer&&e.dataTransfer.files[0])(document.body.dataset.view==="budget"&&B.acct==="monzo"?mzReadFile:readFile)(e.dataTransfer.files[0])})});
+["dragover","drop"].forEach(function(n){window.addEventListener(n,function(e){e.preventDefault();if(n==="drop"&&e.dataTransfer&&e.dataTransfer.files[0]){var bv=document.body.dataset.view,f0=e.dataTransfer.files[0];if(bv==="budget"){if(B.acct==="monzo"&&window.mzReadFile)mzReadFile(f0)}else if(bv!=="tracker")readFile(f0)}})});
 var dz=$("drop");
 ["dragenter","dragover"].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add("over")})});
 ["dragleave","drop"].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove("over")})});
+dz.addEventListener("drop",function(e){readFile(e.dataTransfer.files[0])});
 
 $("sample").onclick=function(){
   var items=[["TESCO STORES 3421 LONDON",54.2,3],["SAINSBURYS S/MKT LONDON",61.2,10],["WAITROSE 112 LONDON",32.8,17],["TFL TRAVEL CHARGE TFL.GOV.UK",24.5,5],["UBER *TRIP HELP.UBER.COM",17.3,12],["PRET A MANGER LONDON",6.45,6],["NANDOS LONDON",32.1,14],["DELIVEROO LONDON",28.9,19],["STARBUCKS COFFEE LONDON",4.85,8],["AMAZON.CO.UK*2K4 AMZN.CO.UK",42.99,9],["ZARA LONDON",59.95,21],["NETFLIX.COM",10.99,2],["SPOTIFY STOCKHOLM",11.99,2],["BRITISH GAS SERVICES",78,15],["THAMES WATER",35,15],["VODAFONE LTD",24,11],["BOOTS 2231 LONDON",14.2,13],["PUREGYM LONDON",24.99,1],["ODEON CINEMAS LONDON",23.5,22]];
@@ -1354,17 +1414,17 @@ sb.auth.onAuthStateChange(function(ev,session){
   USER=session?session.user:null;
   if(USER){document.querySelector("main").hidden=false;$("auth").hidden=true;
     if(loadedFor!==USER.id){loadedFor=USER.id;setTimeout(function(){$("sample").hidden=true;loadHistory()},0)}}
-  else{loadedFor=null;document.querySelector("main").hidden=true;$("auth").hidden=false;$("pw").value="";S.raw=[];S.over={};S.noavg={};CN={};CUSTOM=[];rebuildCats();$("out").hidden=true;$("upsec").hidden=true;BU={sp:[],ms:[]};B.hh=null;B.he=null;$("seg").hidden=true;$("savebar").hidden=true;mzReset()}});
+  else{loadedFor=null;document.querySelector("main").hidden=true;$("auth").hidden=false;$("pw").value="";S.raw=[];S.over={};S.noavg={};CN={};CUSTOM=[];rebuildCats();$("out").hidden=true;$("upsec").hidden=true;BU={sp:[],ms:[]};B.hh=null;B.he=null;$("seg").hidden=true;$("savebar").hidden=true}});
 
 async function loadHistory(){
-  S.preview=false;$("savebar").hidden=true;$("err").textContent="";applyLayout();
+  S.preview=false;$("savebar").hidden=true;$("err").textContent="";
   var all=[],from=0,step=1000;
   for(;;){var r=await sb.from("transactions").select("id,txn_date,description,amount,upload_id").order("txn_date",{ascending:true}).order("id").range(from,from+step-1);
     if(r.error){$("err").textContent="Could not load your history: "+r.error.message;return}
     all=all.concat(r.data);if(r.data.length<step)break;from+=step}
   var rl=await sb.from("category_rules").select("key,category");
   S.over={};S.tover={};S.pend=null;(rl.data||[]).forEach(function(x){if(x.key.indexOf("txn:")===0)S.tover[x.key.slice(4)]=x.category;else S.over[x.key]=x.category});
-  await loadBudgets();loadCatNames();loadNoAvg();loadLayout();mzLoad();
+  await loadBudgets();loadCatNames();loadNoAvg();
   loadUploads();
   if(!all.length){$("out").hidden=true;$("seg").hidden=true;budgets([],[]);$("fname").textContent="No saved transactions yet. Upload your first CSV above.";return}
   S.raw=all.map(function(x){var p=x.txn_date.split("-");return{date:new Date(+p[0],p[1]-1,+p[2]),desc:x.description,amt:Number(x.amount),sid:x.upload_id||"none",tid:String(x.id)}});
@@ -1508,20 +1568,22 @@ function drawAmex(){
   if(!has){$("btab").innerHTML="";return}
   $("btab").innerHTML='<thead><tr><th>Group</th><th class="n">Budget</th><th class="n">Average'+(avgNote()?" *":"")+'</th>'+ms.map(function(m){return'<th class="n">'+mlabel(m)+"</th>"}).join("")+"</tr></thead><tbody>"+
     gs.map(function(g){return"<tr><td>"+esc(g.name)+'<span class="catlist">'+esc(bcats().filter(function(c){return c!==TRAVEL&&groupOf(c).id===g.id}).map(dn).join(", "))+'</span></td><td class="n">'+(g.budget?gbp0.format(g.budget):"–")+'</td><td class="n">'+(function(){var a=ms.reduce(function(q,m){return q+((byA[m]||{})[g.id]||0)},0)/ms.length;return a?gbp0.format(a):"–"})()+"</td>"+ms.map(function(m){var v=(by[m]||{})[g.id]||0,o=g.budget&&v>g.budget;return'<td class="n'+(o?" ovr up":"")+'">'+(v?gbp0.format(v):"–")+"</td>"}).join("")+"</tr>"}).join("")+
-    '<tr><td>Travel<span class="catlist">Extra, not budgeted</span></td><td class="n">–</td><td class="n">–</td>'+ms.map(function(m){var v=trv[m]||0;return'<td class="n">'+(v?gbp0.format(v):"–")+"</td>"}).join("")+"</tr></tbody>"}
+    '<tr><td>Travel<span class="catlist">Everything else</span></td><td class="n">–</td><td class="n">–</td>'+ms.map(function(m){var v=trv[m]||0;return'<td class="n">'+(v?gbp0.format(v):"–")+"</td>"}).join("")+"</tr></tbody>"}
 /* ----- Monzo: the whole household budget, laid out like the spreadsheet ----- */
 var HH_SRC=["Monzo","Amex"];
 function hhDefault(){function I(n,a,s){return{n:n,a:a,s:s}}
   return{groups:[
-    {name:"Household",items:[I("Mortgage",1503.44,"Monzo"),I("Council Tax",209,"Monzo"),I("Life Insurance",41.6,"Monzo"),I("Home Insurance",16.27,"Monzo"),I("Gas",34.87,"Monzo"),I("Electricity",54.9,"Monzo"),I("Water",36,"Monzo"),I("Firstport",18,"Monzo"),I("TV Licence",14.95,"Monzo"),I("Sky",67.89,"Monzo"),I("BT",25.99,"Monzo"),I("Cleaning",80,"Monzo"),I("Window Cleaner",25,"Monzo")]},
-    {name:"Subscriptions",items:[I("Apple Care - Leanne (personal phone)",12.99,"Amex"),I("Apple Care - Leanne (Business phone)",11.99,"Amex"),I("Apple Care - Ben",8.99,"Monzo"),I("Apple Care - Ben airpods",1.48,"Amex"),I("iPhone SIM contract - Ben, Leanne, SoSocial",39,"Monzo"),I("iCloud",8.99,"Amex"),I("Amazon Prime",4.49,"Amex"),I("NYT Games",0.99,"Amex"),I("Morsia App",7.49,"Amex"),I("Hayu",6,"Monzo"),I("Spotify",21.99,"Amex"),I("Oura Ring",5.99,"Monzo"),I("Meta Verified",11.99,"Amex")]},
-    {name:"Cars",items:[I("Petrol Qashqai",140,"Amex"),I("Petrol Golf",130,"Amex"),I("Car Insurance Qashqai",48.05,"Monzo"),I("Qashqai monthly payment",325.72,"Monzo"),I("Qashqai Tax",15,"Monzo")]},
-    {name:"Personal care",items:[I("Haircuts - Ben",66,"Monzo"),I("Make-up - Leanne",30,"Amex"),I("Contact Lenses (via Lloyds)",51.2,"Monzo"),I("Gym Membership - Leanne",63.8,"Amex"),I("Gym Membership - Ben",43,"Amex")]},
-    {name:"Groceries",items:[I("Food",380,"Amex")]}],
+    {id:"household",name:"Household",items:[I("Mortgage",1503.44,"Monzo"),I("Council Tax",209,"Monzo"),I("Life Insurance",41.6,"Monzo"),I("Home Insurance",16.27,"Monzo"),I("Gas",34.87,"Monzo"),I("Electricity",54.9,"Monzo"),I("Water",36,"Monzo"),I("Firstport",18,"Monzo"),I("TV Licence",14.95,"Monzo"),I("Sky",67.89,"Monzo"),I("BT",25.99,"Monzo"),I("Cleaning",80,"Monzo"),I("Window Cleaner",25,"Monzo")]},
+    {id:"subscriptions",name:"Subscriptions",items:[I("Apple Care - Leanne (personal phone)",12.99,"Amex"),I("Apple Care - Leanne (Business phone)",11.99,"Amex"),I("Apple Care - Ben",8.99,"Monzo"),I("Apple Care - Ben airpods",1.48,"Amex"),I("iPhone SIM contract - Ben, Leanne, SoSocial",39,"Monzo"),I("iCloud",8.99,"Amex"),I("Amazon Prime",4.49,"Amex"),I("NYT Games",0.99,"Amex"),I("Morsia App",7.49,"Amex"),I("Hayu",6,"Monzo"),I("Spotify",21.99,"Amex"),I("Oura Ring",5.99,"Monzo"),I("Meta Verified",11.99,"Amex")]},
+    {id:"cars",name:"Cars",items:[I("Petrol Qashqai",140,"Amex"),I("Petrol Golf",130,"Amex"),I("Car Insurance Qashqai",48.05,"Monzo"),I("Qashqai monthly payment",325.72,"Monzo"),I("Qashqai Tax",15,"Monzo")]},
+    {id:"personal-care",name:"Personal care",items:[I("Haircuts - Ben",66,"Monzo"),I("Make-up - Leanne",30,"Amex"),I("Contact Lenses (via Lloyds)",51.2,"Monzo"),I("Gym Membership - Leanne",63.8,"Amex"),I("Gym Membership - Ben",43,"Amex")]},
+    {id:"groceries",name:"Groceries",items:[I("Food",380,"Amex")]}],
    income:[{n:"Leanne Monthly Pay",a:1689.12},{n:"Ben Monthly Pay",a:2729.24}],savings:500}}
+function hhSlug(n){return String(n).trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,32)||"group"}
 function hhClean(v){var d=hhDefault();if(!v||typeof v!=="object"||!Array.isArray(v.groups)||!v.groups.length)return d;
   var num=function(x){x=Number(x);return isFinite(x)&&x>=0?Math.round(x*100)/100:0};
-  return{groups:v.groups.map(function(g){return{name:String(g&&g.name||"Group").slice(0,40),items:(Array.isArray(g&&g.items)?g.items:[]).map(function(it){return{n:String(it&&it.n||"").slice(0,80),a:num(it&&it.a),s:HH_SRC.indexOf(it&&it.s)>=0?it.s:"Monzo"}})}}),
+  var used={};
+  return{groups:v.groups.map(function(g){var nm=String(g&&g.name||"Group").slice(0,40),id=g&&typeof g.id==="string"&&/^[a-z0-9_-]{1,40}$/i.test(g.id)?g.id:hhSlug(nm);while(used[id])id=id.slice(0,32)+"-"+Math.random().toString(36).slice(2,6);used[id]=1;return{id:id,name:nm,items:(Array.isArray(g&&g.items)?g.items:[]).map(function(it){return{n:String(it&&it.n||"").slice(0,80),a:num(it&&it.a),s:HH_SRC.indexOf(it&&it.s)>=0?it.s:"Monzo"}})}}),
     income:Array.isArray(v.income)?v.income.map(function(x){return{n:String(x&&x.n||"").slice(0,60),a:num(x&&x.a)}}):d.income,savings:num(v.savings)}}
 function hhLoad(){var v=null,u=USER?USER.id:"";try{v=USER.user_metadata.household_budget}catch(e){}
   if(!v||typeof v!=="object"){try{v=JSON.parse(localStorage.getItem("hhbudget:"+u)||"null")}catch(e){v=null}}
@@ -1533,11 +1595,8 @@ function hhCalc(d){var inc=Math.round(d.income.reduce(function(t,i){return t+(+i
 function hhColor(name){return gcol(name)}
 function drawMonzo(){B.hh=B.hh||hhLoad();var edit=!!B.he,d=B.hh;
   $("b-fnote").textContent=edit?"Change any amount, item or source. Totals update as you type.":"Every item, whichever account it comes out of.";$("b-fedit").hidden=edit;
-  var tot=0,cards=[];
-  d.groups.forEach(function(g){var v=hhSum(g.items,"Monzo");if(v>0){tot+=v;cards.push(bc(g.name,v,0,hhColor(g.name),{mz:1,sub:"a month on Monzo",left:""}))}});
-  if(tot)cards.unshift(bc("Planned on Monzo",tot,0,"blue",{mz:1,sum:1,sub:"a month",left:""}));
-  $("b-mz").innerHTML=cards.length?cards.join(""):'<p class="note">Nothing planned on Monzo yet. Tap Edit budget to add your monthly amounts.</p>';
-  drawSheet(edit,B.he||B.hh);mzDraw(cards)}
+  if(B.acct==="monzo"&&window.mzDraw)mzDraw();
+  drawSheet(edit,B.he||B.hh)}
 function srcCell(it,edit,g,i){return edit?'<select data-h="s" data-s="'+esc(it.s)+'" data-g="'+g+'" data-i="'+i+'" aria-label="Source">'+HH_SRC.map(function(o){return'<option'+(o===it.s?" selected":"")+">"+o+"</option>"}).join("")+"</select>":'<span class="hh-src" data-s="'+esc(it.s)+'">'+esc(it.s)+"</span>"}
 function drawSheet(edit,d){var c=hhCalc(d),col=function(n){return(PAL[hhColor(n)]||PAL.blue)[1]};
   var secs=d.groups.map(function(g,gi){
@@ -1579,12 +1638,12 @@ $("b-sheet").addEventListener("click",function(e){var t=e.target.closest("button
   if(h==="addi"){d.groups[g].items.push({n:"",a:0,s:"Monzo"});drawMonzo();var r=$("b-sheet").querySelectorAll('.hh-sec[data-g="'+g+'"] input[data-h="n"]');if(r.length)r[r.length-1].focus()}
   else if(h==="deli"){d.groups[g].items.splice(i,1);drawMonzo()}
   else if(h==="delg"){if(d.groups.length<2)return;d.groups.splice(g,1);drawMonzo()}
-  else if(h==="addg"){d.groups.push({name:"New group",items:[{n:"",a:0,s:"Monzo"}]});drawMonzo();var q=$("b-sheet").querySelectorAll('input[data-h="gname"]');if(q.length){var l=q[q.length-1];l.focus();l.select()}}
+  else if(h==="addg"){d.groups.push({id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:"New group",items:[{n:"",a:0,s:"Monzo"}]});drawMonzo();var q=$("b-sheet").querySelectorAll('input[data-h="gname"]');if(q.length){var l=q[q.length-1];l.focus();l.select()}}
   else if(h==="addin"){d.income.push({n:"",a:0});drawMonzo();var w=$("b-sheet").querySelectorAll('input[data-h="in"]');if(w.length)w[w.length-1].focus()}
   else if(h==="deli2"){d.income.splice(i,1);drawMonzo()}
   else if(h==="cancel"){B.he=null;drawMonzo()}
   else if(h==="save"){var bad=$("b-sheet").querySelector("input.bad");if(bad){$("hh-msg").textContent="Fix the amounts outlined in red first.";bad.focus();return}
-    var out=hhClean({groups:d.groups.map(function(x,k){return{name:(x.name||"").trim()||"Group "+(k+1),items:x.items.filter(function(it){return(it.n||"").trim()||it.a}).map(function(it){return{n:(it.n||"").trim()||"Item",a:it.a,s:it.s}})}}),income:d.income.filter(function(x){return(x.n||"").trim()||x.a}).map(function(x){return{n:(x.n||"").trim()||"Income",a:x.a}}),savings:d.savings});
+    var out=hhClean({groups:d.groups.map(function(x,k){return{id:x.id,name:(x.name||"").trim()||"Group "+(k+1),items:x.items.filter(function(it){return(it.n||"").trim()||it.a}).map(function(it){return{n:(it.n||"").trim()||"Item",a:it.a,s:it.s}})}}),income:d.income.filter(function(x){return(x.n||"").trim()||x.a}).map(function(x){return{n:(x.n||"").trim()||"Income",a:x.a}}),savings:d.savings});
     B.hh=out;B.he=null;try{localStorage.setItem("hhbudget:"+USER.id,JSON.stringify(out))}catch(x){}
     sb.auth.updateUser({data:{household_budget:out}}).catch(function(){});drawMonzo();window.scrollTo(0,0)}});
 $("abm").onchange=function(){S.bm=this.value;budgets(BU.sp,BU.ms)};
@@ -1642,7 +1701,7 @@ async function saveBudgets(){
   }catch(e){m.textContent="Could not save: "+(e.message||e);var b=$("bsave");if(b)b.disabled=false}}
 
 $("out").parentNode.insertBefore($("upsec"),$("out"));
-window.addEventListener("beforeunload",function(e){if(S.preview||M.pend){e.preventDefault();e.returnValue=""}});
+window.addEventListener("beforeunload",function(e){if(S.preview){e.preventDefault();e.returnValue=""}});
 S.view="stmt";try{var sv=localStorage.getItem("view");if(sv==="month"||sv==="stmt")S.view=sv}catch(e){}
 function setView(v,save){S.view=v;S.fm=null;S.bm=null;if(save){try{localStorage.setItem("view",v)}catch(e){}}
   document.querySelectorAll("#seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});
@@ -1697,157 +1756,6 @@ $("rnsave").onclick=function(){
     $("rnmsg").textContent="Every category needs its own name. Fix the outlined boxes.";return}
   CUSTOM=cu;rebuildCats();CN=N;saveCatNames();$("rn").close();
   if(S.raw.length)render();if(!$("bform").hidden&&E)openEditor()};
-
-/* ---------- Analyser layout: reorder and hide sections ---------- */
-var LAY_DEF=[["uploads","Your statements"],["summary","Total and summary"],["budgets","Budgets"],["categories","Spending by category"],["months","Month by month"],["merchants","Biggest merchants, payments and credits"],["subs","Subscriptions and regular payments"],["tx","Transactions"]];
-var LAY={order:[],hidden:[]},LAYEL={};
-(function(){$("out").insertBefore($("upsec"),$("out").firstChild);
-  var p=function(id){return $(id).closest(".panel")};
-  LAYEL={uploads:$("upsec"),summary:p("total"),budgets:$("budsec"),categories:p("donut"),months:p("months"),merchants:p("merch"),subs:$("subsec"),tx:$("txsec")}})();
-function layClean(v){var ids=LAY_DEF.map(function(x){return x[0]}),o=[];
-  ((v&&Array.isArray(v.order))?v.order:[]).forEach(function(i){if(ids.indexOf(i)>=0&&o.indexOf(i)<0)o.push(i)});
-  ids.forEach(function(i,n){if(o.indexOf(i)<0)o.splice(n,0,i)});
-  return{order:o,hidden:((v&&Array.isArray(v.hidden))?v.hidden:[]).filter(function(i){return ids.indexOf(i)>=0})}}
-function applyLayout(){LAY.order.forEach(function(id){var el=LAYEL[id];$("out").appendChild(el);
-    el.classList.toggle("lay-off",LAY.hidden.indexOf(id)>=0&&!(S.preview&&id==="merchants"))})}
-function loadLayout(){var v=null,u=USER?USER.id:"";try{v=USER.user_metadata.analyser_layout}catch(e){}
-  if(!v){try{v=JSON.parse(localStorage.getItem("layout:"+u)||"null")}catch(e){}}
-  LAY=layClean(v);applyLayout()}
-var layTimer=null;
-function saveLayout(){applyLayout();if(!USER)return;var out={order:LAY.order.slice(),hidden:LAY.hidden.slice()};
-  try{localStorage.setItem("layout:"+USER.id,JSON.stringify(out))}catch(e){}
-  clearTimeout(layTimer);layTimer=setTimeout(function(){sb.auth.updateUser({data:{analyser_layout:out}}).catch(function(){})},600)}
-function layDraw(){var name={};LAY_DEF.forEach(function(x){name[x[0]]=x[1]});
-  $("laybody").innerHTML='<p class="note">Move sections up or down, and untick any you don’t want to see. Nothing is deleted.</p>'+LAY.order.map(function(id,i){var off=LAY.hidden.indexOf(id)>=0,n=esc(name[id]);
-    return'<div class="layrow'+(off?" off":"")+'"><label><input type="checkbox" data-lay="show" data-id="'+id+'"'+(off?"":" checked")+'><span>'+n+'</span></label><button type="button" class="btn ghost sm" data-lay="up" data-id="'+id+'" aria-label="Move '+n+' up"'+(i?"":" disabled")+'>&#8593;</button><button type="button" class="btn ghost sm" data-lay="down" data-id="'+id+'" aria-label="Move '+n+' down"'+(i<LAY.order.length-1?"":" disabled")+'>&#8595;</button></div>'}).join("")}
-$("laybtn").onclick=function(){layDraw();$("lay").showModal()};
-$("layx").onclick=$("laydone").onclick=function(){$("lay").close()};
-$("layreset").onclick=function(){LAY=layClean(null);saveLayout();layDraw()};
-$("laybody").addEventListener("click",function(e){var b=e.target.closest("button[data-lay]");if(!b)return;
-  var id=b.dataset.id,d=b.dataset.lay,i=LAY.order.indexOf(id),j=i+(d==="up"?-1:1);if(j<0||j>=LAY.order.length)return;
-  LAY.order.splice(i,1);LAY.order.splice(j,0,id);saveLayout();layDraw();
-  var f=$("laybody").querySelector('button[data-lay="'+d+'"][data-id="'+id+'"]');if(f&&!f.disabled)f.focus()});
-$("laybody").addEventListener("change",function(e){var t=e.target;if(t.dataset.lay!=="show")return;
-  LAY.hidden=LAY.hidden.filter(function(i){return i!==t.dataset.id});if(!t.checked)LAY.hidden.push(t.dataset.id);saveLayout();layDraw()});
-LAY=layClean(null);
-
-/* ---------- Monzo statement (own tables and state: never feeds the Analyser) ---------- */
-var M={saved:[],pend:null,rules:{},m:null,all:false,ready:true,seq:0};
-var MZ_NONE="__none",MZ_SKIP="__ignore";
-function mzKey(n){return String(n).toLowerCase().replace(/[0-9#*]+/g," ").replace(/\s+/g," ").trim().slice(0,80)||String(n).toLowerCase().slice(0,80)}
-function mzReset(){M.seq++;M.saved=[];M.pend=null;M.rules={};M.m=null;M.all=false;M.ready=true;$("mz-savebar").hidden=true;$("mz-err").textContent="";$("mz-status").textContent=""}
-function mzSetupMsg(e){var t=(e&&(e.message||""))+" "+((e&&e.code)||"");
-  return/PGRST205|42P01|does not exist|schema cache/i.test(t)?"One-time setup needed before Monzo statements can be saved: run schema-monzo.sql in the Supabase SQL Editor, then reload this page.":"Could not reach your Monzo history: "+((e&&e.message)||e)}
-async function mzPages(table,cols,order){var all=[],from=0;
-  for(;;){var r=await sb.from(table).select(cols).order(order).range(from,from+999);if(r.error)throw r.error;all=all.concat(r.data);if(r.data.length<1000)return all;from+=1000}}
-async function mzLoad(){var seq=++M.seq;
-  try{var tx=await mzPages("monzo_transactions","txn_id,txn_date,name,amount,txn_type,monzo_category","txn_id"),ru=await mzPages("monzo_rules","key,target","key");
-    if(seq!==M.seq)return;
-    M.saved=tx.map(function(x){return{id:x.txn_id,date:x.txn_date,name:x.name,amt:Number(x.amount),type:x.txn_type||"",mcat:x.monzo_category||""}});
-    M.rules={};ru.forEach(function(x){M.rules[x.key]=x.target});M.ready=true;if(!M.pend)$("mz-err").textContent=""}
-  catch(e){if(seq!==M.seq)return;M.ready=false;$("mz-err").textContent=mzSetupMsg(e)}
-  if(B.acct==="monzo")drawBudget()}
-
-function mzParse(text){
-  var rows=parseCSV(text);if(!rows.length)throw new Error("That file is empty.");
-  var h=rows[0].map(function(x){return x.trim().toLowerCase()}),ix=function(n){return h.indexOf(n)};
-  var iD=ix("date"),iN=ix("name"),iA=ix("amount"),iOut=ix("money out"),iIn=ix("money in"),iId=ix("transaction id"),iT=ix("type"),iC=ix("category"),iDs=ix("description");
-  if(iN<0)iN=iDs;
-  if(iD<0||iN<0||(iA<0&&iOut<0))throw new Error("I couldn’t read this as a Monzo statement. Use the CSV export from the Monzo app, not the PDF.");
-  var out=[],seen={};
-  rows.slice(1).forEach(function(r){
-    var dt=pdate(r[iD]||"","dmy"),amt=iA>=0?pnum(r[iA]):NaN;
-    if(isNaN(amt)&&iOut>=0){var o=pnum(r[iOut]),n=pnum(r[iIn]);if(!isNaN(o))amt=-Math.abs(o);else if(!isNaN(n))amt=Math.abs(n)}
-    var name=String(r[iN]||(iDs>=0?r[iDs]:"")||(iT>=0?r[iT]:"")||"").replace(/\s+/g," ").trim();
-    if(!dt||isNaN(dt)||isNaN(amt)||!amt||!name)return;
-    var date=iso(dt),id=iId>=0?String(r[iId]||"").trim():"";
-    if(!id){var base=date+"|"+name+"|"+amt.toFixed(2);seen[base]=(seen[base]||0)+1;id=base+"|"+seen[base]}
-    out.push({id:id.slice(0,200),date:date,name:name.slice(0,200),amt:amt,type:iT>=0?String(r[iT]||"").slice(0,60):"",mcat:iC>=0?String(r[iC]||"").slice(0,60):""})});
-  if(!out.length)throw new Error("No transactions found in that file.");
-  return out}
-function mzReadFile(f){if(!f)return;var r=new FileReader();r.onload=function(){
-    $("mz-err").textContent="";
-    try{M.pend={rows:mzParse(r.result),file:f.name};M.m=null;M.all=false;$("mz-savebar").hidden=false;$("mz-status").textContent="";
-      $("mz-smsg").textContent="Preview only: "+M.pend.rows.length+" rows from "+f.name+". Check it looks right, then save.";
-      if(!M.ready)$("mz-err").textContent="You can preview this file, but run schema-monzo.sql in Supabase (then reload) before saving."}
-    catch(e){$("mz-err").textContent=e.message}
-    drawBudget()};r.readAsText(f)}
-
-/* Where a payment counts: your saved choice first, then a best guess from the name and Monzo's category. */
-var MZ_GUESS=[["Household",/mortgage|council|life ins|home ins|british gas|octopus|\bovo\b|e\.?on\b|\bedf\b|energy|electric|water|firstport|tv licen|\bsky\b|\bbt\b|clean/],
-  ["Subscriptions",/apple|giffgaff|\bo2\b|vodafone|\bee\b|hayu|oura|netflix|spotify|disney|prime/],
-  ["Cars",/qashqai|car ins|dvla|vehicle tax|petrol|\bshell\b|\bbp\b|\besso\b|texaco|parking|kwik fit|halfords/],
-  ["Personal care",/barber|haircut|hairdress|contact lens|\bgym\b|puregym|boots|superdrug/],
-  ["Groceries",/tesco|sainsbury|\basda\b|\baldi\b|\blidl\b|morrisons|waitrose|co-?op\b|iceland|ocado|m&s (simply )?food/]];
-function mzGuess(t,groups){var low=t.name.toLowerCase(),find=function(n){var g=groups.find(function(x){return x.name.trim().toLowerCase()===n.toLowerCase()});return g?g.name:null};
-  for(var i=0;i<groups.length;i++){var it=groups[i].items;for(var j=0;j<it.length;j++){var w=it[j].n.trim().toLowerCase();
-    if(it[j].s==="Monzo"&&w.length>=3&&(" "+low.replace(/[^a-z0-9]+/g," ")+" ").indexOf(" "+w.replace(/[^a-z0-9]+/g," ").trim()+" ")>=0)return groups[i].name}}
-  for(var k=0;k<MZ_GUESS.length;k++)if(MZ_GUESS[k][1].test(low)&&find(MZ_GUESS[k][0]))return find(MZ_GUESS[k][0]);
-  var c=t.mcat.toLowerCase();
-  return(c==="groceries"&&find("Groceries"))||(c==="transport"&&find("Cars"))||(c==="personal care"&&find("Personal care"))||MZ_NONE}
-function mzTarget(t,groups){
-  var r=M.rules[mzKey(t.name)];
-  if(r&&r!==MZ_NONE&&r!==MZ_SKIP&&!groups.some(function(g){return g.name===r}))r=null;
-  if(r)return r;
-  if(/pot transfer/i.test(t.type)||/^(savings|transfers|income)$/i.test(t.mcat)||/american express|\bamex\b/i.test(t.name))return MZ_SKIP;
-  /* money in is only taken off spending when it is a card refund */
-  if(t.amt>0&&!/card/i.test(t.type))return MZ_SKIP;
-  return mzGuess(t,groups)}
-function mzAll(){var by={};M.saved.forEach(function(t){by[t.id]=t});if(M.pend)M.pend.rows.forEach(function(t){by[t.id]=t});
-  return Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
-
-function mzDraw(planCards){
-  var d=B.hh,groups=d.groups,tx=mzAll(),has=tx.length>0,r2=function(n){return Math.round(n*100)/100};
-  $("mz-m").hidden=$("mz-ml").hidden=!has;$("mz-plan").hidden=has;$("mz-detail").hidden=!has;
-  if(!has){$("mz-note").textContent="These are your planned monthly amounts. Upload a statement to see whether you’re over or under.";return}
-  var by={},ms=[];
-  tx.forEach(function(t){var k=t.date.slice(0,7);if(!by[k]){by[k]={};ms.push(k)}t.to=mzTarget(t,groups);
-    if(t.to!==MZ_SKIP)by[k][t.to]=(by[k][t.to]||0)-t.amt});
-  ms.sort();
-  if(!M.m||(M.m!=="avg"&&ms.indexOf(M.m)<0))M.m=ms[ms.length-1];
-  var avg=M.m==="avg";
-  $("mz-m").innerHTML='<option value="avg"'+(avg?" selected":"")+'>Monthly average (all so far)</option>'+ms.slice().reverse().map(function(m){return'<option value="'+m+'"'+(m===M.m?" selected":"")+">"+mlabel(m)+"</option>"}).join("");
-  var val=function(g){return r2(avg?ms.reduce(function(a,m){return a+(by[m][g]||0)},0)/ms.length:(by[M.m][g]||0))};
-  var ts=0,tb=0,cards=[],plan={};
-  groups.forEach(function(g){var bd=hhSum(g.items,"Monzo");plan[g.name]=r2((plan[g.name]||0)+bd)});
-  var names=Object.keys(plan).filter(function(n){return plan[n]||val(n)});
-  names.forEach(function(n){var v=val(n),bd=plan[n];ts+=v;tb+=bd;
-    cards.push(bc(n,v,bd,hhColor(n),{sub:bd?"of "+gbp0.format(bd):"spent",left:!bd?"Nothing budgeted on Monzo":v>bd?'<span class="up">'+gbp0.format(v-bd)+" over</span>":gbp0.format(bd-v)+" left"}))});
-  var none=val(MZ_NONE);ts=r2(ts+none);tb=r2(tb);
-  if(none)cards.push(bc("Not in budget",none,0,"blue",{extra:1,tag:"Check",sub:"spent",left:"Assign these in the list below"}));
-  cards.unshift(bc("All Monzo spending",ts,tb,"blue",{sum:1,sub:"of "+gbp0.format(tb),left:!tb?"No Monzo budget set":ts>tb?'<span class="up">'+gbp0.format(ts-tb)+" over</span>":gbp0.format(tb-ts)+" under"}));
-  $("b-mz").innerHTML=cards.join("");
-  var last=tx[0].date.split("-"),lastTxt=new Date(+last[0],last[1]-1,+last[2]).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
-  $("mz-note").textContent="Budgets are the items marked Monzo in your full budget. Your statements run up to "+lastTxt+", so the first and latest months may be partial.";
-  var cols=names.concat([MZ_NONE]),cell=function(v,bd){var o=bd&&r2(v)>bd;return'<td class="n'+(o?" ovr up":"")+'">'+(v?gbp0.format(v):"–")+"</td>"};
-  $("mz-tab").innerHTML='<thead><tr><th>Group</th><th class="n">Budget</th>'+ms.map(function(m){return'<th class="n">'+mlabel(m)+"</th>"}).join("")+"</tr></thead><tbody>"+
-    cols.map(function(n){var bd=n===MZ_NONE?0:plan[n];return"<tr><td>"+esc(n===MZ_NONE?"Not in budget":n)+'</td><td class="n">'+(bd?gbp0.format(bd):"–")+"</td>"+ms.map(function(m){return cell(by[m][n]||0,bd)}).join("")+"</tr>"}).join("")+
-    '<tr><td><b>Total</b></td><td class="n">'+gbp0.format(tb)+"</td>"+ms.map(function(m){return cell(cols.reduce(function(a,n){return a+(by[m][n]||0)},0),tb)}).join("")+"</tr></tbody>";
-  var list=tx.filter(function(t){return avg||t.date.slice(0,7)===M.m});
-  list.sort(function(a,b){return(a.to===MZ_NONE?0:1)-(b.to===MZ_NONE?0:1)||(a.date<b.date?1:a.date>b.date?-1:0)});
-  var opts=Object.keys(plan).map(function(n){return[n,n]}).concat([[MZ_NONE,"Not in budget"],[MZ_SKIP,"Ignore"]]);
-  $("mz-tx").innerHTML=(M.all?list:list.slice(0,40)).map(function(t){var p=t.date.split("-");
-    return"<tr><td>"+new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+"</td><td>"+esc(t.name)+'</td><td><select data-key="'+esc(mzKey(t.name))+'" aria-label="Counts towards, '+esc(t.name)+'">'+opts.map(function(o){return'<option value="'+esc(o[0])+'"'+(o[0]===t.to?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+'</select></td><td class="n'+(t.amt>0?" cr":"")+'">'+(t.amt>0?"+":"")+gbp.format(Math.abs(t.amt))+"</td></tr>"}).join("");
-  $("mz-more").hidden=M.all||list.length<=40;$("mz-more").textContent="Show all "+list.length}
-
-$("mz-file").onchange=function(){mzReadFile(this.files[0]);this.value=""};
-["dragenter","dragover"].forEach(function(n){$("mz-drop").addEventListener(n,function(){$("mz-drop").classList.add("over")})});
-["dragleave","drop"].forEach(function(n){$("mz-drop").addEventListener(n,function(){$("mz-drop").classList.remove("over")})});
-$("mz-m").onchange=function(){M.m=this.value;M.all=false;drawBudget()};
-$("mz-more").onclick=function(){M.all=true;drawBudget()};
-$("mz-tx").addEventListener("change",async function(e){var s=e.target.closest("select[data-key]");if(!s)return;
-  var k=s.dataset.key,v=s.value;M.rules[k]=v;drawBudget();
-  if(!USER||!M.ready)return;
-  var r=await sb.from("monzo_rules").upsert({key:k,target:v},{onConflict:"user_id,key"});if(r.error)$("mz-err").textContent=mzSetupMsg(r.error)});
-$("mz-discard").onclick=function(){M.pend=null;M.m=null;$("mz-savebar").hidden=true;$("mz-err").textContent="";drawBudget()};
-$("mz-save").onclick=async function(){
-  var b=this,m=$("mz-smsg");if(!M.pend)return;b.disabled=true;m.textContent="Saving...";
-  try{var rows=M.pend.rows.map(function(t){return{txn_id:t.id,txn_date:t.date,name:t.name,amount:t.amt,txn_type:t.type,monzo_category:t.mcat}}),added=0;
-    for(var i=0;i<rows.length;i+=500){var r=await sb.from("monzo_transactions").upsert(rows.slice(i,i+500),{onConflict:"user_id,txn_id",ignoreDuplicates:true}).select("txn_id");if(r.error)throw r.error;added+=r.data.length}
-    var skipped=rows.length-added;M.pend=null;$("mz-savebar").hidden=true;$("mz-err").textContent="";await mzLoad();
-    $("mz-status").textContent="Saved "+added+" new Monzo transactions"+(skipped?" ("+skipped+" were already saved)":"")+"."}
-  catch(e){m.textContent=mzSetupMsg(e)}
-  b.disabled=false};
 
 /* ---------- Collapsible sections ---------- */
 var UNITS=[],COLL={},OPEN0=["Budgets","Your statements","Spending by category"];try{COLL=JSON.parse(localStorage.getItem("collapsed2")||"{}")||{}}catch(e){}
@@ -2140,6 +2048,293 @@ sb.auth.onAuthStateChange(function(ev,session){
   if(u){if(T.uid!==u.id){T.uid=u.id;setTimeout(start,0)}}
   else if(T.uid){stop()}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&T.uid&&T.m)loadAll(true)});
+})();
+</script>
+<script>
+/* ---------- Analyser: choose which sections show and in what order ---------- */
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var SECS=[["upsec","Your statements"],["herosec","Summary and Excel download"],["budsec","Budgets"],["catsec","Spending by category"],["monthsec","Month by month"],["merchsec","Biggest merchants and credits"],["subsec","Subscriptions and regular payments"],["txsec","Transactions"]];
+var DEF=SECS.map(function(x){return x[0]}),NAME={};SECS.forEach(function(x){NAME[x[0]]=x[1]});
+var L={order:DEF.slice(),hide:{}},uid=null,saveT=null;
+var UP='<i class="fa-solid fa-chevron-up" aria-hidden="true"></i>',DOWN='<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+function clean(v){var order=[],hide={};
+  if(v&&Array.isArray(v.order))v.order.forEach(function(id){if(NAME[id]&&order.indexOf(id)<0)order.push(id)});
+  DEF.forEach(function(id){if(order.indexOf(id)<0)order.push(id)});
+  if(v&&v.hide&&typeof v.hide==="object")Object.keys(v.hide).forEach(function(id){if(NAME[id]&&v.hide[id])hide[id]=true});
+  return{order:order,hide:hide}}
+function apply(){L.order.forEach(function(id,i){var el=$(id);if(!el)return;el.style.order=i;el.classList.toggle("lay-off",!!L.hide[id])})}
+function load(user){var v=null;
+  try{v=user.user_metadata.layout}catch(e){}
+  if(!v||typeof v!=="object"){try{v=JSON.parse(localStorage.getItem("layout:"+user.id)||"null")}catch(e){v=null}}
+  L=clean(v);apply()}
+function save(){if(!uid)return;
+  try{localStorage.setItem("layout:"+uid,JSON.stringify(L))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(function(){sb.auth.updateUser({data:{layout:L}}).catch(function(){})},500)}
+function draw(){
+  $("lay-list").innerHTML=L.order.map(function(id,i){var off=!!L.hide[id],n=esc(NAME[id]);
+    return'<li class="lay-item'+(off?" off":"")+'" data-id="'+id+'"><span class="lay-name">'+n+'</span>'+
+      '<label class="lay-show"><input type="checkbox" data-a="show"'+(off?"":" checked")+' aria-label="Show '+n+'"> Show</label>'+
+      '<button type="button" class="t-ic" data-a="up" aria-label="Move '+n+' up"'+(i===0?" disabled":"")+'>'+UP+'</button>'+
+      '<button type="button" class="t-ic" data-a="down" aria-label="Move '+n+' down"'+(i===L.order.length-1?" disabled":"")+'>'+DOWN+'</button></li>'}).join("")}
+$("lay-list").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b||b.disabled)return;
+  var id=b.closest("li").dataset.id,i=L.order.indexOf(id),j=b.dataset.a==="up"?i-1:i+1;if(j<0||j>=L.order.length)return;
+  L.order.splice(i,1);L.order.splice(j,0,id);apply();save();draw();
+  var li=document.querySelector('#lay-list li[data-id="'+id+'"]'),nb=li&&(li.querySelector('[data-a="'+b.dataset.a+'"]:not(:disabled)')||li.querySelector('button:not(:disabled)'));if(nb)nb.focus()});
+$("lay-list").addEventListener("change",function(e){var c=e.target.closest('input[data-a="show"]');if(!c)return;
+  var id=c.closest("li").dataset.id;if(c.checked)delete L.hide[id];else L.hide[id]=true;
+  c.closest("li").classList.toggle("off",!c.checked);apply();save()});
+$("laybtn").onclick=function(){draw();$("lay-dlg").showModal()};
+$("lay-x").onclick=$("lay-done").onclick=function(){$("lay-dlg").close()};
+$("lay-reset").onclick=function(){L=clean(null);apply();save();draw()};
+$("lay-dlg").addEventListener("click",function(e){if(e.target===$("lay-dlg"))$("lay-dlg").close()});
+sb.auth.onAuthStateChange(function(ev,session){var u=session?session.user:null;
+  if(u){if(uid!==u.id){uid=u.id;load(u)}}
+  else if(uid){uid=null;L=clean(null);apply()}});
+})();
+</script>
+<script>
+/* ---------- Monzo: upload a statement, see it against the Monzo budget, adjust transactions ---------- */
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var OTHERG="__other",IGN="__ignore",GREY="#8E8E93";
+var MZ={uid:null,tx:[],rules:{},cloud:false,loaded:false,m:null,f:null,q:"",all:false,seq:0,list:[],editId:null,kind:"out",pick:null,others:0};
+function rd(n){return Math.round(n*100)/100}
+function toast(m){var el=$("t-toast");if(!el)return;el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2800)}
+function newId(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+  var h=Array.from(b,function(x){return x.toString(16).padStart(2,"0")}).join("");
+  return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)}
+function groups(){B.hh=B.hh||hhLoad();return B.hh.groups}
+
+/* ----- storage: Supabase when the tables exist, otherwise this device ----- */
+function lk(){return"mz_v1_"+MZ.uid}
+function lsGet(){try{var s=JSON.parse(localStorage.getItem(lk())||"null");return s&&Array.isArray(s.tx)?{tx:s.tx,rules:s.rules&&typeof s.rules==="object"?s.rules:{}}:null}catch(e){return null}}
+function lsSet(){try{localStorage.setItem(lk(),JSON.stringify({tx:MZ.tx,rules:MZ.rules}))}catch(e){}}
+function toRow(t){return{id:t.id,txn_date:t.date,description:String(t.desc).slice(0,500),amount:t.amt,monzo_category:t.mcat||null,txn_type:t.type||null,fingerprint:t.fp,source_file:t.src?String(t.src).slice(0,255):null}}
+function fromRow(x){return{id:x.id,date:x.txn_date,desc:x.description,amt:Number(x.amount),mcat:x.monzo_category||"",type:x.txn_type||"",fp:x.fingerprint,src:x.source_file||""}}
+function fail(e){toast("Couldn’t save to your account: "+((e&&e.message)||e))}
+async function saveTx(t){if(!MZ.cloud){lsSet();return}var r=await sb.from("monzo_transactions").upsert(toRow(t),{onConflict:"id"});if(r.error){fail(r.error);load()}}
+async function delTx(id){if(!MZ.cloud){lsSet();return}var r=await sb.from("monzo_transactions").delete().eq("id",id);if(r.error){fail(r.error);load()}}
+async function saveRule(key,grp){if(!MZ.cloud){lsSet();return}
+  var r=await(grp==null?sb.from("monzo_rules").delete().eq("key",key):sb.from("monzo_rules").upsert({key:key,grp:grp},{onConflict:"user_id,key"}));
+  if(r.error){fail(r.error);load()}}
+function setRule(key,grp){if(grp==null)delete MZ.rules[key];else MZ.rules[key]=grp;return saveRule(key,grp)}
+
+function goLocal(err){
+  MZ.cloud=false;var s=lsGet();MZ.tx=s?s.tx:[];MZ.rules=s?s.rules:{};MZ.loaded=true;
+  var missing=err&&(err.code==="42P01"||err.code==="PGRST205"||/does not exist|schema cache|relation/i.test(err.message||""));
+  $("mz-local").textContent=missing?"Saved on this device only for now. To keep your Monzo transactions in your account and on all your devices, run the one-off setup in Supabase (monzo-setup.sql).":"Couldn’t reach your account, so Monzo changes are saved on this device only for now.";
+  redraw()}
+async function pushLocal(loc){
+  var rows=loc.tx.map(toRow);
+  for(var j=0;j<rows.length;j+=500){var a=await sb.from("monzo_transactions").upsert(rows.slice(j,j+500),{onConflict:"user_id,fingerprint",ignoreDuplicates:true});if(a.error)return false}
+  var rk=Object.keys(loc.rules).map(function(k){return{key:k,grp:loc.rules[k]}});
+  if(rk.length){var b=await sb.from("monzo_rules").upsert(rk,{onConflict:"user_id,key",ignoreDuplicates:true});if(b.error)return false}
+  return true}
+async function load(){
+  var who=MZ.uid;if(!who)return;var seq=++MZ.seq,rows=[],from=0,step=1000;
+  for(;;){var r=await sb.from("monzo_transactions").select("id,txn_date,description,amount,monzo_category,txn_type,fingerprint,source_file").order("txn_date",{ascending:true}).order("id").range(from,from+step-1);
+    if(seq!==MZ.seq||who!==MZ.uid)return;
+    if(r.error){goLocal(r.error);return}
+    rows=rows.concat(r.data);if(r.data.length<step)break;from+=step}
+  var rl=await sb.from("monzo_rules").select("key,grp");
+  if(seq!==MZ.seq||who!==MZ.uid)return;
+  if(rl.error){goLocal(rl.error);return}
+  var loc=lsGet();
+  if(loc&&(loc.tx.length||Object.keys(loc.rules).length)){
+    var ok=await pushLocal(loc);if(seq!==MZ.seq||who!==MZ.uid)return;
+    if(ok){try{localStorage.removeItem(lk())}catch(e){}toast("Synced the Monzo data saved on this device");return load()}}
+  MZ.cloud=true;MZ.loaded=true;$("mz-local").hidden=true;
+  MZ.tx=rows.map(fromRow);MZ.rules={};(rl.data||[]).forEach(function(x){MZ.rules[x.key]=x.grp});
+  redraw()}
+
+/* ----- reading the Monzo CSV ----- */
+function parseMonzo(text){
+  var rows=parseCSV(text),hi=rows.findIndex(function(r){return r.some(function(c){return/^\s*date/i.test(c)})&&r.some(function(c){return/^\s*(amount|money (in|out))/i.test(c)})});
+  if(hi<0)return{err:"I couldn’t find Date and Amount columns. Check this is the CSV export from Monzo, not the PDF."};
+  var h=rows[hi].map(function(x){return x.trim().toLowerCase()}),ix=function(re){return h.findIndex(function(x){return re.test(x)})};
+  var iId=ix(/^transaction id/),iD=ix(/^date/),iT=ix(/^type$/),iN=ix(/^name$/),iC=ix(/^category$/),iA=ix(/^amount$/),iIn=ix(/^money in/),iOut=ix(/^money out/),iDe=ix(/^description$/);
+  if(iN<0&&iDe<0)return{err:"I couldn’t find a Name or Description column in this file."};
+  if(iA<0&&iIn<0&&iOut<0)return{err:"I couldn’t find an Amount column in this file."};
+  var out=[];
+  rows.slice(hi+1).forEach(function(r){
+    var dt=pdate(r[iD]||"","dmy"),amt;
+    if(iA>=0)amt=pnum(r[iA]);else{var i1=pnum(r[iIn]),o1=pnum(r[iOut]);if(o1>0)o1=-o1;amt=(isNaN(i1)?0:i1)+(isNaN(o1)?0:o1);if(isNaN(i1)&&isNaN(o1))amt=NaN}
+    var name=((iN>=0?r[iN]:"")||"").trim()||((iDe>=0?r[iDe]:"")||"").trim();
+    if(!dt||isNaN(amt)||!name||amt===0)return;
+    out.push({date:iso(dt),desc:name.replace(/\s+/g," ").slice(0,200),amt:rd(amt),type:iT>=0?(r[iT]||"").trim():"",mcat:iC>=0?(r[iC]||"").trim():"",tid:iId>=0?(r[iId]||"").trim():""})});
+  if(!out.length)return{err:"No transactions found in that file."};
+  return{rows:out}}
+async function importText(text,name){
+  var msg=$("mz-msg"),btn=$("mzup");msg.textContent="Reading the file…";
+  var p=parseMonzo(text);if(p.err){msg.textContent=p.err;return}
+  btn.disabled=true;msg.textContent="Saving…";
+  try{
+    var seen={},fresh=[],have={};MZ.tx.forEach(function(t){have[t.fp]=1});
+    for(var i=0;i<p.rows.length;i++){var r=p.rows[i],base=r.tid?"mz|"+r.tid:r.date+"|"+r.desc+"|"+r.amt.toFixed(2);
+      if(!r.tid){seen[base]=(seen[base]||0)+1;base+="|"+seen[base]}
+      fresh.push({id:newId(),date:r.date,desc:r.desc,amt:r.amt,type:r.type,mcat:r.mcat,fp:await sha(base),src:name})}
+    var added=0;
+    if(MZ.cloud){
+      for(var j=0;j<fresh.length;j+=500){var u=await sb.from("monzo_transactions").upsert(fresh.slice(j,j+500).map(toRow),{onConflict:"user_id,fingerprint",ignoreDuplicates:true}).select("id");if(u.error)throw u.error;added+=u.data.length}
+      MZ.m=null;await load()}
+    else{fresh.forEach(function(t){if(!have[t.fp]){have[t.fp]=1;MZ.tx.push(t);added++}});lsSet();MZ.m=null;redraw()}
+    var skipped=fresh.length-added;
+    msg.textContent="Added "+added+" new transaction"+(added===1?"":"s")+" from "+name+(skipped?" ("+skipped+" already there)":"")+". They’re sorted into your budget groups, so tap any one to change it."
+  }catch(e){msg.textContent="Could not save: "+(e.message||e)}
+  btn.disabled=false}
+function readFile(f){if(!f)return;var r=new FileReader();r.onload=function(){importText(String(r.result),f.name)};r.readAsText(f)}
+window.mzReadFile=readFile;
+
+/* ----- which budget group each transaction belongs to ----- */
+var KW=[
+ ["cars","petrol|shell|bp |esso|texaco|jet |gulf |dvla|vehicle tax|nissan|motor|admiral|direct line|car insurance|ncp|parking|tesco pfs|asda pfs|sainsbury's pfs|sainsburys pfs|halfords|kwik fit"],
+ ["groceries","tesco|sainsbury|asda|waitrose|morrisons|aldi|lidl|ocado|co-op|coop|iceland|m&s food|farmfoods|supermarket"],
+ ["household","mortgage|council|british gas|octopus|edf|e.on|ovo|thames water|severn trent|water|firstport|tv licen|sky|bt |virgin media|talktalk|plusnet|broadband|aviva|legal & general|cleaner|cleaning|window clean"],
+ ["subscriptions","apple|icloud|spotify|netflix|disney|prime|hayu|oura|nyt|new york times|meta|giffgaff|youtube|google one|audible|dropbox|openai|anthropic|microsoft|adobe"],
+ ["personal-care","barber|hair|lloyds pharmacy|specsavers|vision express|boots|superdrug|gym|beauty|nails|salon"]
+].map(function(x){return[x[0],new RegExp(x[1])]});
+var MC={groceries:"groceries",bills:"household",transport:"cars"};
+function autoGroup(t,valid){
+  var low=" "+t.desc.toLowerCase()+" ",ty=(t.type||"").toLowerCase(),mc=(t.mcat||"").toLowerCase();
+  if(/pot/.test(ty)&&/transfer/.test(ty))return IGN;
+  if(t.amt>0)return IGN;
+  if(/american express|amex/.test(low))return IGN;
+  if(/^(income|savings|transfers?)$/.test(mc))return IGN;
+  for(var i=0;i<KW.length;i++){if(valid[KW[i][0]]&&KW[i][1].test(low))return KW[i][0]}
+  var f=MC[mc];if(f&&valid[f])return f;
+  return OTHERG}
+function derive(gs){
+  var valid={};gs.forEach(function(g){valid[g.id]=g});
+  return MZ.tx.map(function(t){
+    var key=keyOf(t.desc),ov=MZ.rules["txn:"+t.id];if(ov===undefined&&key)ov=MZ.rules[key];
+    var okOv=ov!==undefined&&(valid[ov]||ov===OTHERG||ov===IGN),au=autoGroup(t,valid);
+    return{id:t.id,date:t.date,desc:t.desc,amt:t.amt,type:t.type,mcat:t.mcat,key:key,grp:okOv?ov:au,m:t.date.slice(0,7)}})}
+function gColour(id,gs){if(id===OTHERG||id===IGN)return GREY;var g=gs.find(function(x){return x.id===id});return g?(PAL[hhColor(g.name)]||PAL.blue)[1]:GREY}
+function gLabel(id,gs){if(id===IGN)return"Not counted";var g=gs.find(function(x){return x.id===id});return g?g.name:"Fun money"}
+
+/* ----- drawing ----- */
+function redraw(){if(window.B&&B.acct==="monzo")draw()}
+function card(html,gid){return html.replace('<div class="bc','<div data-mzg="'+esc(gid)+'" role="button" tabindex="0" class="bc'+(MZ.f===gid?" on":""))}
+function draw(){
+  if(!MZ.uid||!$("b-monzo"))return;
+  var gs=groups(),list=derive(gs);MZ.list=list;
+  var mset={};list.forEach(function(t){mset[t.m]=1});var ms=Object.keys(mset).sort(),has=ms.length>0;
+  $("mz-empty").hidden=has||!MZ.loaded;$("mz-local").hidden=MZ.cloud||!MZ.loaded;
+  $("mzml").hidden=$("mzm").hidden=!has;$("mz-more").hidden=!has;$("mz-txsec").hidden=!has;
+  var by={};list.forEach(function(t){if(t.grp===IGN)return;var o=by[t.m]||(by[t.m]={});o[t.grp]=(o[t.grp]||0)-t.amt});
+  Object.keys(by).forEach(function(m){Object.keys(by[m]).forEach(function(k){by[m][k]=rd(by[m][k])})});
+  if(has&&(!MZ.m||(MZ.m!=="avg"&&ms.indexOf(MZ.m)<0)))MZ.m=ms[ms.length-1];
+  if(!has)MZ.m=null;
+  var avg=MZ.m==="avg",cur={};
+  if(has){
+    $("mzm").innerHTML='<option value="avg"'+(avg?" selected":"")+">Monthly average (all months so far)</option>"+ms.slice().reverse().map(function(m){return'<option value="'+m+'"'+(m===MZ.m?" selected":"")+">"+mlabel(m)+"</option>"}).join("");
+    if(avg)ms.forEach(function(m){Object.keys(by[m]||{}).forEach(function(g){cur[g]=(cur[g]||0)+by[m][g]/ms.length})});else cur=by[MZ.m]||{}}
+  var cards=[],ts=0,tb=0;
+  gs.forEach(function(g){var p=hhSum(g.items,"Monzo"),v=has?rd(cur[g.id]||0):0;if(p<=0&&Math.abs(v)<.005)return;
+    if(p>0){ts+=v;tb+=p}
+    cards.push(has?card(bc(g.name,v,p,hhColor(g.name),{}),g.id):bc(g.name,p,0,hhColor(g.name),{sub:"planned a month",left:""}))});
+  if(tb)cards.unshift(has?bc("All Monzo",rd(ts),tb,"blue",{sum:1}):bc("Planned on Monzo",tb,0,"blue",{sum:1,sub:"a month",left:""}));
+  var ov=has?rd(cur[OTHERG]||0):0;
+  if(Math.abs(ov)>=.005)cards.push(card(bc("Fun money",ov,0,"blue",{extra:1,sub:avg?"a month on average":"spent",left:""}),OTHERG));
+  $("b-mz").innerHTML=cards.join("")||'<p class="note">Nothing planned on Monzo yet. Tap Edit budget to add your monthly amounts.</p>';
+  var ign=list.filter(function(t){return t.grp===IGN&&(avg||t.m===MZ.m)}).length,nt=$("mz-note");
+  nt.hidden=!(has&&ign);nt.textContent=has&&ign?ign+" transaction"+(ign===1?" isn’t":"s aren’t")+" counted as spending: money in, pot transfers and payments to Amex. Choose Not counted above the list to see them.":"";
+  if(has){
+    var rowsG=gs.filter(function(g){return hhSum(g.items,"Monzo")>0||ms.some(function(m){return Math.abs((by[m]||{})[g.id]||0)>=.005})}),hasOther=ms.some(function(m){return Math.abs((by[m]||{})[OTHERG]||0)>=.005});
+    $("mztab").innerHTML='<thead><tr><th>Group</th><th class="n">Budget</th><th class="n">Average</th>'+ms.map(function(m){return'<th class="n">'+mlabel(m)+"</th>"}).join("")+"</tr></thead><tbody>"+
+      rowsG.map(function(g){var p=hhSum(g.items,"Monzo"),a=ms.reduce(function(q,m){return q+((by[m]||{})[g.id]||0)},0)/ms.length;
+        return"<tr><td>"+esc(g.name)+'</td><td class="n">'+(p?gbp0.format(p):"–")+'</td><td class="n">'+(Math.abs(a)>=.005?gbp0.format(a):"–")+"</td>"+ms.map(function(m){var v=(by[m]||{})[g.id]||0,o=p&&v>p+.005;return'<td class="n'+(o?" ovr up":"")+'">'+(Math.abs(v)>=.005?gbp0.format(v):"–")+"</td>"}).join("")+"</tr>"}).join("")+
+      (hasOther?'<tr><td>Fun money<span class="catlist">Everything else</span></td><td class="n">–</td><td class="n">'+gbp0.format(ms.reduce(function(q,m){return q+((by[m]||{})[OTHERG]||0)},0)/ms.length)+"</td>"+ms.map(function(m){var v=(by[m]||{})[OTHERG]||0;return'<td class="n">'+(Math.abs(v)>=.005?gbp0.format(v):"–")+"</td>"}).join("")+"</tr>":"")+"</tbody>";
+    var chips=[[null,"All"]].concat(gs.map(function(g){return[g.id,g.name]}),[[OTHERG,"Fun money"],[IGN,"Not counted"]]);
+    $("mz-chips").innerHTML=chips.map(function(c){return'<button type="button" class="chip" data-mzf="'+esc(c[0]===null?"":c[0])+'" aria-pressed="'+(MZ.f===c[0])+'">'+esc(c[1])+"</button>"}).join("")}
+  drawList(gs)}
+function drawList(gs){
+  gs=gs||groups();var avg=!MZ.m||MZ.m==="avg",q=MZ.q.toLowerCase();
+  var L=MZ.list.filter(function(t){return(avg||t.m===MZ.m)&&(!MZ.f||t.grp===MZ.f)&&(!q||t.desc.toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+  var show=MZ.all?L:L.slice(0,100),out="",last="";
+  show.forEach(function(t){
+    if(t.date!==last){last=t.date;var p=t.date.split("-");out+='<div class="t-day">'+new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+"</div>"}
+    var spend=t.amt<0;
+    out+='<button type="button" class="t-row mz-row'+(t.grp===IGN?" ign":"")+'" data-mzt="'+esc(t.id)+'" style="--c:'+gColour(t.grp,gs)+'"><span class="t-dot"></span><span class="t-rtxt"><b>'+esc(t.desc)+"</b><small>"+esc(gLabel(t.grp,gs))+'</small></span><span class="t-ramt'+(spend?"":" neg")+'">'+(spend?"":"+")+gbp.format(Math.abs(t.amt))+"</span></button>"});
+  $("mz-list").innerHTML=out||'<div class="t-empty">Nothing matches.</div>';
+  $("mz-count").textContent="Showing "+show.length+" of "+L.length+(avg?"":" in "+mlabel(MZ.m));
+  $("mzmore").hidden=MZ.all||L.length<=100}
+
+/* ----- page controls ----- */
+$("mzup").onclick=function(){$("mzfile").click()};
+$("mzfile").onchange=function(){readFile(this.files[0]);this.value=""};
+$("mzm").onchange=function(){MZ.m=this.value;MZ.all=false;draw()};
+function cardAct(e){var c=e.target.closest("[data-mzg]");if(!c)return;MZ.f=MZ.f===c.dataset.mzg?null:c.dataset.mzg;MZ.all=false;draw()}
+$("b-mz").addEventListener("click",cardAct);
+$("b-mz").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mzg]")){e.preventDefault();cardAct(e)}});
+$("mz-chips").addEventListener("click",function(e){var c=e.target.closest("[data-mzf]");if(!c)return;MZ.f=c.dataset.mzf||null;MZ.all=false;draw()});
+$("mzq").oninput=function(){MZ.q=this.value;MZ.all=false;drawList()};
+$("mzmore").onclick=function(){MZ.all=true;drawList()};
+$("mz-list").addEventListener("click",function(e){var b=e.target.closest("[data-mzt]");if(b)openTx(b.dataset.mzt)});
+$("mzadd").onclick=function(){openTx(null)};
+$("mzclear").onclick=async function(){var b=this;
+  if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap again to remove all "+MZ.tx.length+" Monzo transactions";
+    clearTimeout(b.t);b.t=setTimeout(function(){b.dataset.armed="";b.textContent="Remove all Monzo transactions"},5000);return}
+  clearTimeout(b.t);b.dataset.armed="";b.textContent="Remove all Monzo transactions";
+  var had=MZ.tx.length;MZ.tx=[];MZ.rules={};MZ.f=null;MZ.m=null;
+  if(MZ.cloud){var a=await sb.from("monzo_transactions").delete().not("id","is",null),c=await sb.from("monzo_rules").delete().not("id","is",null);
+    if(a.error||c.error){fail(a.error||c.error);load();return}}
+  else lsSet();
+  $("mz-msg").textContent="Removed "+had+" Monzo transactions.";draw()};
+
+/* ----- add / edit a transaction ----- */
+function drawKind(){Array.prototype.forEach.call($("mz-kind").children,function(b){b.setAttribute("aria-checked",String(b.dataset.k===MZ.kind))})}
+function drawPick(gs){
+  var opts=gs.map(function(g){return[g.id,g.name]}).concat([[OTHERG,"Fun money"],[IGN,"Not counted"]]);
+  $("mz-pick").innerHTML=opts.map(function(o){return'<button type="button" class="t-opt" role="radio" aria-checked="'+(o[0]===MZ.pick)+'" data-id="'+esc(o[0])+'" style="--c:'+gColour(o[0],gs)+'"><span class="t-dot"></span>'+esc(o[1])+"</button>"}).join("")}
+$("mz-kind").onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;MZ.kind=b.dataset.k;drawKind()};
+$("mz-pick").onclick=function(e){var b=e.target.closest("[data-id]");if(!b)return;MZ.pick=b.dataset.id;
+  Array.prototype.forEach.call($("mz-pick").children,function(x){x.setAttribute("aria-checked",String(x.dataset.id===MZ.pick))})};
+function openTx(id){
+  var gs=groups(),t=id?MZ.list.find(function(x){return x.id===id}):null;if(id&&!t)return;
+  MZ.editId=t?t.id:null;
+  $("mz-dh").textContent=t?"Edit transaction":"Add transaction";
+  $("mz-desc").value=t?t.desc:"";MZ.kind=t&&t.amt>0?"in":"out";drawKind();
+  $("mz-amt").value=t?String(Math.abs(t.amt)):"";
+  $("mz-date").value=t?t.date:iso(new Date());
+  MZ.pick=t?t.grp:(gs[0]?gs[0].id:OTHERG);drawPick(gs);
+  var n=t&&t.key?MZ.list.filter(function(x){return x.key===t.key&&x.id!==t.id}).length:0;MZ.others=n;
+  $("mz-allw").hidden=!n;$("mz-all").checked=true;
+  $("mz-alltxt").textContent=n?"If you change the group, also use it for the other "+n+" from “"+title(t.key)+"”, and for future uploads":"";
+  var d=$("mz-del");d.hidden=!t;d.dataset.armed="";d.textContent="Delete";$("mz-err").textContent="";
+  $("mz-dlg").showModal();if(!t)$("mz-desc").focus()}
+$("mz-form").onsubmit=function(e){
+  e.preventDefault();var err=$("mz-err");
+  var desc=$("mz-desc").value.trim().replace(/\s+/g," ").slice(0,200);if(!desc){err.textContent="Give it a description.";$("mz-desc").focus();return}
+  var raw=$("mz-amt").value.replace(/[£,\s]/g,"");if(!/^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(raw)||parseFloat(raw)===0){err.textContent="Enter an amount above zero, like 4.50.";$("mz-amt").focus();return}
+  var a=rd(parseFloat(raw)),d=$("mz-date").value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){err.textContent="Choose a date.";return}
+  var amt=MZ.kind==="in"?a:-a,old=MZ.editId?MZ.list.find(function(x){return x.id===MZ.editId}):null,t;
+  if(MZ.editId){t=MZ.tx.find(function(x){return x.id===MZ.editId});if(!t)return;t.desc=desc;t.amt=amt;t.date=d}
+  else{t={id:newId(),date:d,desc:desc,amt:amt,type:"Added by hand",mcat:"",fp:"manual|"+newId(),src:"Added by hand"};MZ.tx.push(t)}
+  var key=keyOf(desc),g=MZ.pick,changed=!old||g!==old.grp;
+  if(changed){
+    if(old&&MZ.others&&$("mz-all").checked&&old.key){setRule(old.key,g);if(MZ.rules["txn:"+t.id]!==undefined)setRule("txn:"+t.id,null)}
+    else setRule("txn:"+t.id,g)}
+  $("mz-dlg").close();draw();saveTx(t);
+  toast((old?"Updated ":"Added ")+gbp.format(a)+" · "+gLabel(g,groups()))};
+$("mz-del").onclick=function(){
+  if(!MZ.editId)return;var b=this,id=MZ.editId;
+  if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Confirm delete";$("mz-err").textContent="Uploading the same statement again would bring it back. To keep it but leave it out of the budget, choose Not counted instead. Tap Confirm delete to remove it.";return}
+  MZ.tx=MZ.tx.filter(function(t){return t.id!==id});
+  if(MZ.rules["txn:"+id]!==undefined)setRule("txn:"+id,null);
+  $("mz-dlg").close();draw();delTx(id);toast("Transaction deleted")};
+$("mz-dx").onclick=function(){$("mz-dlg").close()};
+$("mz-dlg").addEventListener("click",function(e){if(e.target===$("mz-dlg"))$("mz-dlg").close()});
+
+/* ----- sign in / out ----- */
+window.mzDraw=draw;
+sb.auth.onAuthStateChange(function(ev,session){var u=session?session.user:null;
+  if(u){if(MZ.uid!==u.id){MZ.uid=u.id;MZ.loaded=false;MZ.tx=[];MZ.rules={};MZ.m=null;MZ.f=null;MZ.q="";setTimeout(load,0)}}
+  else if(MZ.uid){MZ.seq++;MZ.uid=null;MZ.tx=[];MZ.rules={};MZ.loaded=false;MZ.cloud=false;MZ.list=[];$("mz-msg").textContent="";$("b-mz").innerHTML="";$("mz-list").innerHTML=""}});
 })();
 </script>
 </body>
