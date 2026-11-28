@@ -400,18 +400,31 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
   table select{font-size:16px}
   select{min-height:44px}
   /* transactions: one card per transaction instead of four squeezed columns */
-  #txsec .tools{gap:8px;margin-bottom:16px}
-  #txsec .tools input{flex:1 1 100%}
-  #txsec thead{display:none}
-  #txsec table,#txsec tbody{display:block}
-  #txsec .tw{overflow:visible}
-  #rows tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d a" "x x" "c c";gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
-  #rows td{display:block;padding:0;border:0}
-  #rows td:nth-child(1){grid-area:d;font-size:13px}
-  #rows td:nth-child(2){grid-area:x;overflow-wrap:anywhere}
-  #rows td:nth-child(3){grid-area:c;margin-top:4px}
-  #rows td:nth-child(4){grid-area:a;text-align:right;font-weight:600}
-  #rows select{width:100%;max-width:none}
+  #txsec .tools,
+  /* transactions: one card per transaction instead of four squeezed columns */
+  #mz-txsec .tools{gap:8px;margin-bottom:16px}
+  #txsec .tools input,
+  #mz-txsec .tools input{flex:1 1 100%}
+  #txsec thead,
+  #mz-txsec thead{display:none}
+  #txsec table,
+  #mz-txsec table,#txsec tbody,#mz-txsec tbody{display:block}
+  #txsec .tw,
+  #mz-txsec .tw{overflow:visible}
+  #rows tr,
+  #mz-rows tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d a" "x x" "c c";gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  #rows td,
+  #mz-rows td{display:block;padding:0;border:0}
+  #rows td:nth-child(1),
+  #mz-rows td:nth-child(1){grid-area:d;font-size:13px}
+  #rows td:nth-child(2),
+  #mz-rows td:nth-child(2){grid-area:x;overflow-wrap:anywhere}
+  #rows td:nth-child(3),
+  #mz-rows td:nth-child(3){grid-area:c;margin-top:4px}
+  #rows td:nth-child(4),
+  #mz-rows td:nth-child(4){grid-area:a;text-align:right;font-weight:600}
+  #rows select,
+  #mz-rows select{width:100%;max-width:none}
   .pend .btn.sm{flex:1 1 auto}
   /* budgets: two ring cards across */
   #bcards.fit{gap:12px;--gap:12px}
@@ -478,9 +491,14 @@ button,select,.tile,.m,.chip,.mrow,summary{touch-action:manipulation}
   .heat th,.heat td{font-size:13px;padding:8px}
   #upsec th:nth-child(4),#upsec td:nth-child(4){display:none}
   /* transactions */
-  #txsec .tw{margin:0;padding:0}
-  #rows tr{padding:12px 0}
-  #txsec .tools #clear{flex:1 1 auto}
+  #txsec .tw,
+  /* transactions */
+  #mz-txsec .tw{margin:0;padding:0}
+  #rows tr,
+  #mz-rows tr{padding:12px 0}
+  #txsec .tools #clear,
+  #mz-txsec .tools #clear,
+  #txsec .tools #mz-clear{flex:1 1 auto}
   /* budgets */
   .tools select{width:100%;max-width:none}
   #budsec .tools{flex-direction:column;align-items:stretch;gap:4px}
@@ -971,6 +989,12 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 .mz-all input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}
 #mz-dlg .t-opt{min-height:40px}
 .mz-gap{margin-top:12px}
+
+.mz-link{display:block;width:100%;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.mz-link:hover{text-decoration:underline}
+#mz-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#mz-note[hidden]{display:none}
+#mz-rows tr.ign td{opacity:.65}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -1091,14 +1115,13 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 <div class="b-grid" id="b-mz"></div>
 <p class="note" id="mz-note" hidden></p>
 <details id="mz-more" hidden><summary>Month by month against budget</summary><div class="tw"><table id="mztab"></table></div></details>
-<div id="mz-txsec" hidden>
-<h3 class="b-sub">Transactions</h3>
-<div class="chips" id="mz-chips"></div>
-<div class="mz-tools"><input type="search" id="mzq" placeholder="Search transactions" aria-label="Search Monzo transactions"><button class="btn ghost sm" id="mzadd" type="button">Add transaction</button></div>
-<div id="mz-list"></div>
-<div class="bar"><button class="btn ghost sm" id="mzmore" type="button" hidden>Show all</button><span class="note" id="mz-count"></span></div>
-<div class="bar"><button class="btn ghost sm t-danger" id="mzclear" type="button">Remove all Monzo transactions</button></div>
-</div>
+<section class="panel" id="mz-txsec" hidden>
+<h2>Transactions</h2>
+<div class="tools"><input type="search" id="mzq" placeholder="Search descriptions" aria-label="Search descriptions"><button class="btn ghost" id="mz-clear" type="button">Clear filters</button></div>
+<div class="tw"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="n">Amount</th></tr></thead><tbody id="mz-rows"></tbody></table></div>
+<div class="bar"><button class="btn ghost" id="mzmore" type="button" hidden>Show all</button><span class="note" id="mz-count"></span></div>
+<div class="bar"><button class="btn ghost sm" id="mzadd" type="button">Add transaction</button><button class="btn ghost sm t-danger" id="mzclear" type="button">Remove all Monzo transactions</button></div>
+</section>
 </div>
 <div id="b-full" hidden>
 <div class="b-bar" id="b-fbar"><span class="note" id="b-fnote">Every item, whichever account it comes out of.</span><span class="sp"></span><button class="btn ghost sm" id="b-fedit" type="button">Edit budget</button></div>
@@ -2100,7 +2123,7 @@ sb.auth.onAuthStateChange(function(ev,session){var u=session?session.user:null;
 "use strict";
 var $=function(i){return document.getElementById(i)};
 var OTHERG="__other",IGN="__ignore",GREY="#8E8E93";
-var MZ={uid:null,tx:[],rules:{},cloud:false,loaded:false,m:null,f:null,q:"",all:false,seq:0,list:[],editId:null,kind:"out",pick:null,others:0};
+var MZ={pend:null,uid:null,tx:[],rules:{},cloud:false,loaded:false,m:null,f:null,q:"",all:false,seq:0,list:[],editId:null,kind:"out",pick:null,others:0};
 function rd(n){return Math.round(n*100)/100}
 function toast(m){var el=$("t-toast");if(!el)return;el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2800)}
 function newId(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
@@ -2125,8 +2148,8 @@ function setRule(key,grp){if(grp==null)delete MZ.rules[key];else MZ.rules[key]=g
 
 function goLocal(err){
   MZ.cloud=false;var s=lsGet();MZ.tx=s?s.tx:[];MZ.rules=s?s.rules:{};MZ.loaded=true;
-  var code=err&&err.code,txt=(err&&err.message)||"",missing=err&&(code==="42P01"||code==="PGRST205"||/does not exist|schema cache|relation/i.test(txt)),denied=err&&(code==="42501"||/permission denied|row-level security/i.test(txt)),
-    why=missing?"Supabase says the Monzo tables aren’t there yet. Run monzo-setup.sql in the SQL editor, then tap Try again.":denied?"Supabase blocked access to the Monzo tables. Run the grant lines at the bottom of monzo-setup.sql, then tap Try again.":"Couldn’t read your Monzo data from your account.";
+  var code=err&&err.code,txt=(err&&err.message)||"",shape=err&&(code==="42703"||/column .* does not exist/i.test(txt)),missing=err&&!shape&&(code==="42P01"||code==="PGRST205"||/does not exist|schema cache|relation/i.test(txt)),denied=err&&(code==="42501"||/permission denied|row-level security/i.test(txt)),
+    why=shape?"The Monzo tables in Supabase were set up differently, so some columns are missing. Run the latest monzo-setup.sql (it keeps the old tables as backups), then tap Try again.":missing?"Supabase says the Monzo tables aren’t there yet. Run monzo-setup.sql in the SQL editor, then tap Try again.":denied?"Supabase blocked access to the Monzo tables. Run the grant lines at the bottom of monzo-setup.sql, then tap Try again.":"Couldn’t read your Monzo data from your account.";
   $("mz-localmsg").textContent=why+" Until then changes are saved on this device only."+(err?" ("+(code?code+": ":"")+txt+")":"");
   redraw()}
 async function pushLocal(loc){
@@ -2213,7 +2236,7 @@ function derive(gs){
   return MZ.tx.map(function(t){
     var key=keyOf(t.desc),ov=MZ.rules["txn:"+t.id];if(ov===undefined&&key)ov=MZ.rules[key];
     var okOv=ov!==undefined&&(valid[ov]||ov===OTHERG||ov===IGN),au=autoGroup(t,valid);
-    return{id:t.id,date:t.date,desc:t.desc,amt:t.amt,type:t.type,mcat:t.mcat,key:key,grp:okOv?ov:au,m:t.date.slice(0,7)}})}
+    return{id:t.id,date:t.date,desc:t.desc,amt:t.amt,type:t.type,mcat:t.mcat,key:key,grp:okOv?ov:au,base:au,ex:MZ.rules["txn:"+t.id]!==undefined&&okOv,m:t.date.slice(0,7)}})}
 function gColour(id,gs){if(id===OTHERG||id===IGN)return GREY;var g=gs.find(function(x){return x.id===id});return g?(PAL[hhColor(g.name)]||PAL.blue)[1]:GREY}
 function gLabel(id,gs){if(id===IGN)return"Not counted";var g=gs.find(function(x){return x.id===id});return g?g.name:"Fun money"}
 
@@ -2243,27 +2266,34 @@ function draw(){
   if(Math.abs(ov)>=.005)cards.push(card(bc("Fun money",ov,0,"blue",{extra:1,sub:avg?"a month on average":"spent",left:""}),OTHERG));
   $("b-mz").innerHTML=cards.join("")||'<p class="note">Nothing planned on Monzo yet. Tap Edit budget to add your monthly amounts.</p>';
   var ign=list.filter(function(t){return t.grp===IGN&&(avg||t.m===MZ.m)}).length,nt=$("mz-note");
-  nt.hidden=!(has&&ign);nt.textContent=has&&ign?ign+" transaction"+(ign===1?" isn’t":"s aren’t")+" counted as spending: money in, pot transfers and payments to Amex. Choose Not counted above the list to see them.":"";
+  nt.hidden=!(has&&ign);nt.innerHTML=has&&ign?"<span>"+ign+" transaction"+(ign===1?" isn’t":"s aren’t")+" counted as spending: money in, pot transfers and payments to Amex.</span>"+'<button type="button" class="btn ghost sm" id="mz-showign">Show them</button>':"";
   if(has){
     var rowsG=gs.filter(function(g){return hhSum(g.items,"Monzo")>0||ms.some(function(m){return Math.abs((by[m]||{})[g.id]||0)>=.005})}),hasOther=ms.some(function(m){return Math.abs((by[m]||{})[OTHERG]||0)>=.005});
     $("mztab").innerHTML='<thead><tr><th>Group</th><th class="n">Budget</th><th class="n">Average</th>'+ms.map(function(m){return'<th class="n">'+mlabel(m)+"</th>"}).join("")+"</tr></thead><tbody>"+
       rowsG.map(function(g){var p=hhSum(g.items,"Monzo"),a=ms.reduce(function(q,m){return q+((by[m]||{})[g.id]||0)},0)/ms.length;
         return"<tr><td>"+esc(g.name)+'</td><td class="n">'+(p?gbp0.format(p):"–")+'</td><td class="n">'+(Math.abs(a)>=.005?gbp0.format(a):"–")+"</td>"+ms.map(function(m){var v=(by[m]||{})[g.id]||0,o=p&&v>p+.005;return'<td class="n'+(o?" ovr up":"")+'">'+(Math.abs(v)>=.005?gbp0.format(v):"–")+"</td>"}).join("")+"</tr>"}).join("")+
       (hasOther?'<tr><td>Fun money<span class="catlist">Everything else</span></td><td class="n">–</td><td class="n">'+gbp0.format(ms.reduce(function(q,m){return q+((by[m]||{})[OTHERG]||0)},0)/ms.length)+"</td>"+ms.map(function(m){var v=(by[m]||{})[OTHERG]||0;return'<td class="n">'+(Math.abs(v)>=.005?gbp0.format(v):"–")+"</td>"}).join("")+"</tr>":"")+"</tbody>";
-    var chips=[[null,"All"]].concat(gs.map(function(g){return[g.id,g.name]}),[[OTHERG,"Fun money"],[IGN,"Not counted"]]);
-    $("mz-chips").innerHTML=chips.map(function(c){return'<button type="button" class="chip" data-mzf="'+esc(c[0]===null?"":c[0])+'" aria-pressed="'+(MZ.f===c[0])+'">'+esc(c[1])+"</button>"}).join("")}
+}
   drawList(gs)}
 function drawList(gs){
   gs=gs||groups();var avg=!MZ.m||MZ.m==="avg",q=MZ.q.toLowerCase();
   var L=MZ.list.filter(function(t){return(avg||t.m===MZ.m)&&(!MZ.f||t.grp===MZ.f)&&(!q||t.desc.toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
-  var show=MZ.all?L:L.slice(0,100),out="",last="";
-  show.forEach(function(t){
-    if(t.date!==last){last=t.date;var p=t.date.split("-");out+='<div class="t-day">'+new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+"</div>"}
-    var spend=t.amt<0;
-    out+='<button type="button" class="t-row mz-row'+(t.grp===IGN?" ign":"")+'" data-mzt="'+esc(t.id)+'" style="--c:'+gColour(t.grp,gs)+'"><span class="t-dot"></span><span class="t-rtxt"><b>'+esc(t.desc)+"</b><small>"+esc(gLabel(t.grp,gs))+'</small></span><span class="t-ramt'+(spend?"":" neg")+'">'+(spend?"":"+")+gbp.format(Math.abs(t.amt))+"</span></button>"});
-  $("mz-list").innerHTML=out||'<div class="t-empty">Nothing matches.</div>';
-  $("mz-count").textContent="Showing "+show.length+" of "+L.length+(avg?"":" in "+mlabel(MZ.m));
+  var show=MZ.all?L:L.slice(0,100);
+  var opts=gs.map(function(g){return[g.id,g.name]}).concat([[OTHERG,"Fun money"],[IGN,"Not counted"]]);
+  $("mz-rows").innerHTML=show.map(function(t){
+    var p=MZ.pend&&MZ.pend.id===t.id?MZ.pend:null,sc=p?p.grp:t.grp,dp=t.date.split("-"),spend=t.amt<0,
+      sel='<select data-mzid="'+esc(t.id)+'" aria-label="Category">'+opts.map(function(o){return'<option value="'+esc(o[0])+'"'+(o[0]===sc?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+"</select>";
+    if(p)sel+='<div class="pend"><button class="btn ghost sm" type="button" data-mzp="all">All '+p.n+' from this merchant</button><button class="btn sm" type="button" data-mzp="one">Just this one</button><button class="btn ghost sm" type="button" data-mzp="x">Cancel</button></div>';
+    else if(t.ex)sel+='<div class="pend"><span class="pill warn">Just this one</span><button class="btn ghost sm" type="button" data-mzreset="'+esc(t.id)+'">Reset</button></div>';
+    return'<tr'+(t.grp===IGN?' class="ign"':"")+"><td class='d'>"+new Date(+dp[0],dp[1]-1,+dp[2]).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"2-digit"})+'</td><td><button type="button" class="mz-link" data-mzt="'+esc(t.id)+'" title="Edit this transaction">'+esc(t.desc)+"</button></td><td>"+sel+"</td><td class='n"+(spend?"":" cr")+"'>"+(spend?"":"+")+gbp.format(Math.abs(t.amt))+"</td></tr>"}).join("")||'<tr><td colspan="4" class="note">Nothing matches.</td></tr>';
+  var g=MZ.f?gLabel(MZ.f,gs):"";
+  $("mz-count").textContent="Showing "+show.length+" of "+L.length+(g?" in "+g:"")+(avg?"":" for "+mlabel(MZ.m));
   $("mzmore").hidden=MZ.all||L.length<=100}
+function applyGroup(id,key,grp,one){
+  MZ.pend=null;var t=MZ.list.find(function(x){return x.id===id});
+  if(one||!key){var hasKey=t&&t.key&&MZ.rules[t.key]!==undefined;if(t&&grp===t.base&&!hasKey)setRule("txn:"+id,null);else setRule("txn:"+id,grp)}
+  else{setRule(key,grp);if(MZ.rules["txn:"+id]!==undefined)setRule("txn:"+id,null)}
+  draw()}
 
 /* ----- page controls ----- */
 $("mz-retry").onclick=function(){$("mz-msg").textContent="";load()};
@@ -2273,10 +2303,18 @@ $("mzm").onchange=function(){MZ.m=this.value;MZ.all=false;draw()};
 function cardAct(e){var c=e.target.closest("[data-mzg]");if(!c)return;MZ.f=MZ.f===c.dataset.mzg?null:c.dataset.mzg;MZ.all=false;draw()}
 $("b-mz").addEventListener("click",cardAct);
 $("b-mz").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mzg]")){e.preventDefault();cardAct(e)}});
-$("mz-chips").addEventListener("click",function(e){var c=e.target.closest("[data-mzf]");if(!c)return;MZ.f=c.dataset.mzf||null;MZ.all=false;draw()});
 $("mzq").oninput=function(){MZ.q=this.value;MZ.all=false;drawList()};
 $("mzmore").onclick=function(){MZ.all=true;drawList()};
-$("mz-list").addEventListener("click",function(e){var b=e.target.closest("[data-mzt]");if(b)openTx(b.dataset.mzt)});
+$("mz-rows").addEventListener("click",function(e){var b=e.target.closest("[data-mzp],[data-mzreset],[data-mzt]");if(!b)return;var d=b.dataset;
+  if(d.mzp!==undefined){var p=MZ.pend;if(!p)return;if(d.mzp==="x"){MZ.pend=null;drawList()}else applyGroup(p.id,p.key,p.grp,d.mzp==="one")}
+  else if(d.mzreset!==undefined){MZ.pend=null;setRule("txn:"+d.mzreset,null);draw()}
+  else if(d.mzt!==undefined)openTx(d.mzt)});
+$("mz-rows").addEventListener("change",function(e){var d=e.target.dataset;if(!d||d.mzid===undefined)return;
+  var t=MZ.list.find(function(x){return x.id===d.mzid});if(!t)return;
+  var n=t.key?MZ.list.filter(function(x){return x.key===t.key}).length:1;
+  if(n>1){MZ.pend={id:t.id,key:t.key,grp:e.target.value,n:n};drawList()}else applyGroup(t.id,t.key,e.target.value,false)});
+$("mz-note").addEventListener("click",function(e){if(e.target.closest("#mz-showign")){MZ.f=IGN;MZ.all=false;draw()}});
+$("mz-clear").onclick=function(){MZ.f=null;MZ.q="";$("mzq").value="";MZ.pend=null;MZ.all=false;draw()};
 $("mzadd").onclick=function(){openTx(null)};
 $("mzclear").onclick=async function(){var b=this;
   if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap again to remove all "+MZ.tx.length+" Monzo transactions";
@@ -2336,7 +2374,7 @@ $("mz-dlg").addEventListener("click",function(e){if(e.target===$("mz-dlg"))$("mz
 window.mzDraw=draw;
 sb.auth.onAuthStateChange(function(ev,session){var u=session?session.user:null;
   if(u){if(MZ.uid!==u.id){MZ.uid=u.id;MZ.loaded=false;MZ.tx=[];MZ.rules={};MZ.m=null;MZ.f=null;MZ.q="";setTimeout(load,0)}}
-  else if(MZ.uid){MZ.seq++;MZ.uid=null;MZ.tx=[];MZ.rules={};MZ.loaded=false;MZ.cloud=false;MZ.list=[];$("mz-msg").textContent="";$("b-mz").innerHTML="";$("mz-list").innerHTML=""}});
+  else if(MZ.uid){MZ.seq++;MZ.uid=null;MZ.tx=[];MZ.rules={};MZ.loaded=false;MZ.cloud=false;MZ.list=[];$("mz-msg").textContent="";$("b-mz").innerHTML="";$("mz-rows").innerHTML=""}});
 })();
 </script>
 </body>
