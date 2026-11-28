@@ -1768,6 +1768,7 @@ function loadCatNames(){var md=null,p=null,c=null;try{md=USER&&USER.user_metadat
   if(p&&typeof p==="object")Object.keys(p).forEach(function(k){if(CATS.indexOf(k)>=0&&typeof p[k]==="string"&&p[k].trim())CN[k]=p[k].trim().slice(0,40)})}
 function saveCatNames(){if(!USER)return;try{localStorage.setItem("catnames:"+USER.id,JSON.stringify(CN));localStorage.setItem("catcustom:"+USER.id,JSON.stringify(CUSTOM))}catch(e){}
   sb.auth.updateUser({data:{cat_names:CN,cat_custom:CUSTOM}}).then(function(r){if(r.error)$("err").textContent="Categories saved on this device only: "+r.error.message}).catch(function(){})}
+var XICON='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
 var RNX=[];
 function rnSync(){var rows=document.querySelectorAll("#rnbody .rncu");if(!rows.length&&!$("rnbody").dataset.drawn)return;
   RNX=Array.prototype.map.call(rows,function(r){return{id:r.dataset.id,col:r.querySelector('[data-f="col"]').value,n:r.querySelector('[data-f="n"]').value,kw:r.querySelector('[data-f="kw"]').value}})}
