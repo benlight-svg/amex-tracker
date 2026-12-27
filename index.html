@@ -325,7 +325,7 @@ h2.is-collapsed,.top.is-collapsed h2,#budsec .top.is-collapsed h2{margin-bottom:
 #rn::backdrop,
 #lay-dlg::backdrop{background:rgba(32,33,36,.6)}
 #rnbody{flex:1 1 auto;overflow:auto;padding:0 24px 8px}
-.rnrow{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px}
+.rnrow{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:8px}
 .rnrow i{display:block;width:16px;height:16px;border-radius:4px}
 #rn input[type=text],
 #lay-dlg input[type=text]{width:100%;min-height:40px;padding:8px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
@@ -1211,8 +1211,8 @@ var RULES=[
 ["Entertainment","#CB30E0","cinema|odeon|vue|ticketmaster|theatre|steam|playstation|xbox|nintendo|eventbrite|see tickets|museum|gallery"],
 ["Fees & interest","#8E8E93","interest|annual fee|late fee|membership fee|foreign transaction|fee"]
 ];
-var CUSTOM=[],BASECATS=RULES.map(function(r){return r[0]}),CATS=BASECATS.concat([OTHER,PAY]);
-function rebuildCats(){CATS=BASECATS.concat(CUSTOM.map(function(x){return x.id}),[OTHER,PAY]);CUSTOM.forEach(function(x){COL[x.id]=x.col})}
+var REMOVED=[],CUSTOM=[],BASECATS=RULES.map(function(r){return r[0]}),CATS=BASECATS.concat([OTHER,PAY]);
+function rebuildCats(){CATS=BASECATS.filter(function(c){return REMOVED.indexOf(c)<0}).concat(CUSTOM.map(function(x){return x.id}),[OTHER,PAY]);CUSTOM.forEach(function(x){COL[x.id]=x.col})}
 function customMatch(low){for(var i=0;i<CUSTOM.length;i++){var k=String(CUSTOM[i].kw||"").toLowerCase().split(",");for(var j=0;j<k.length;j++){var w=k[j].trim();if(w&&low.indexOf(w)>=0)return CUSTOM[i].id}}return null}
 var COL={};RULES.forEach(function(r){COL[r[0]]=r[1]});Object.assign(COL,{"Eating out":"#FF8D28","Groceries":"#34C759","Transport":"#0088FF","Travel":"#6155F5","Shopping":"#FFCC00","Subscriptions":"#FF383C","Bills & utilities":"#00C3D0","Health & fitness":"#FF2D55","Entertainment":"#CB30E0","Fees & interest":"#8E8E93"});COL[OTHER]="#C7C7CC";COL[PAY]="#00C8B3";
 function ink(h){var n=parseInt(h.slice(1),16),l=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255);return l>150?"#000000":"#fff"}
@@ -1281,7 +1281,7 @@ function derive(){
     Object.keys(st).forEach(function(k){var o=st[k];o.k=o.a+"|"+k;SL[o.k]=sh(o.a)+"–"+sh(o.b)+" "+o.b.slice(2,4)})}
   return S.raw.map(function(r){
     var amt=f?-r.amt:r.amt,key=keyOf(r.desc),cat=S.over[key],low=" "+r.desc.toLowerCase()+" ";if(cat&&CATS.indexOf(cat)<0)cat=null;
-    if(!cat){if(amt<0)cat=PAY;else{cat=customMatch(low)||OTHER;if(cat===OTHER)for(var i=0;i<RULES.length;i++){if(new RegExp(RULES[i][2]).test(low)){cat=RULES[i][0];break}}}}
+    if(!cat){if(amt<0)cat=PAY;else{cat=customMatch(low)||OTHER;if(cat===OTHER)for(var i=0;i<RULES.length;i++){if(REMOVED.indexOf(RULES[i][0])<0&&new RegExp(RULES[i][2]).test(low)){cat=RULES[i][0];break}}}}
     var ex=r.tid!=null&&S.tover[r.tid];if(ex&&CATS.indexOf(ex)<0)ex=null;return{date:r.date,desc:r.desc,amt:amt,key:key,tid:r.tid,base:cat,ex:!!ex,cat:ex||cat,pk:S.view==="stmt"?st[sid(r)].k:mk(r.date)}})}
 function avgNote(){var k=Object.keys(S.noavg).filter(function(c){return S.noavg[c]&&CATS.indexOf(c)>=0});if(!k.length)return"";return"without "+(k.length<=2?k.map(dn).join(" and "):k.length+" categories")}
 function avgLbl(){var n=avgNote();return n?" ("+n+")":""}
@@ -1463,7 +1463,7 @@ sb.auth.onAuthStateChange(function(ev,session){
   USER=session?session.user:null;
   if(USER){document.querySelector("main").hidden=false;$("auth").hidden=true;
     if(loadedFor!==USER.id){loadedFor=USER.id;setTimeout(function(){$("sample").hidden=true;loadHistory()},0)}}
-  else{loadedFor=null;document.querySelector("main").hidden=true;$("auth").hidden=false;$("pw").value="";S.raw=[];S.over={};S.noavg={};CN={};CUSTOM=[];rebuildCats();$("out").hidden=true;$("upsec").hidden=true;BU={sp:[],ms:[]};B.hh=null;B.he=null;$("seg").hidden=true;$("savebar").hidden=true}});
+  else{loadedFor=null;document.querySelector("main").hidden=true;$("auth").hidden=false;$("pw").value="";S.raw=[];S.over={};S.noavg={};CN={};CUSTOM=[];REMOVED=[];rebuildCats();$("out").hidden=true;$("upsec").hidden=true;BU={sp:[],ms:[]};B.hh=null;B.he=null;$("seg").hidden=true;$("savebar").hidden=true}});
 
 async function loadHistory(){
   S.preview=false;$("savebar").hidden=true;$("err").textContent="";
@@ -1771,41 +1771,47 @@ function loadCatNames(){var md=null,p=null,c=null;try{md=USER&&USER.user_metadat
   if(!p||typeof p!=="object"){try{p=JSON.parse(localStorage.getItem("catnames:"+u)||"null")}catch(e){p=null}}
   if(!Array.isArray(c)){try{c=JSON.parse(localStorage.getItem("catcustom:"+u)||"null")}catch(e){c=null}}
   CUSTOM=(Array.isArray(c)?c:[]).filter(function(x){return x&&typeof x.id==="string"&&/^c_[a-z0-9]+$/.test(x.id)}).slice(0,20).map(function(x){return{id:x.id,col:/^#[0-9a-fA-F]{6}$/.test(x.col)?x.col:CPAL[0],kw:String(x.kw||"").slice(0,200)}});
+  var rem=md&&md.cat_removed;if(!Array.isArray(rem)){try{rem=JSON.parse(localStorage.getItem("catremoved:"+u)||"null")}catch(e){rem=null}}
+  REMOVED=(Array.isArray(rem)?rem:[]).filter(function(x){return BASECATS.indexOf(x)>=0});
   rebuildCats();CN={};
   if(p&&typeof p==="object")Object.keys(p).forEach(function(k){if(CATS.indexOf(k)>=0&&typeof p[k]==="string"&&p[k].trim())CN[k]=p[k].trim().slice(0,40)})}
-function saveCatNames(){if(!USER)return;try{localStorage.setItem("catnames:"+USER.id,JSON.stringify(CN));localStorage.setItem("catcustom:"+USER.id,JSON.stringify(CUSTOM))}catch(e){}
-  sb.auth.updateUser({data:{cat_names:CN,cat_custom:CUSTOM}}).then(function(r){if(r.error)$("err").textContent="Categories saved on this device only: "+r.error.message}).catch(function(){})}
+function saveCatNames(){if(!USER)return;try{localStorage.setItem("catnames:"+USER.id,JSON.stringify(CN));localStorage.setItem("catcustom:"+USER.id,JSON.stringify(CUSTOM));localStorage.setItem("catremoved:"+USER.id,JSON.stringify(REMOVED))}catch(e){}
+  sb.auth.updateUser({data:{cat_names:CN,cat_custom:CUSTOM,cat_removed:REMOVED}}).then(function(r){if(r.error)$("err").textContent="Categories saved on this device only: "+r.error.message}).catch(function(){})}
 var XICON='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
-var RNX=[];
-function rnSync(){var rows=document.querySelectorAll("#rnbody .rncu");if(!rows.length&&!$("rnbody").dataset.drawn)return;
+var RNX=[],RNH=[],RNN={};
+function rnSync(){document.querySelectorAll("#rnbody input[data-c]").forEach(function(el){RNN[el.dataset.c]=el.value});
+  var rows=document.querySelectorAll("#rnbody .rncu");if(!rows.length&&!$("rnbody").dataset.drawn)return;
   RNX=Array.prototype.map.call(rows,function(r){return{id:r.dataset.id,col:r.querySelector('[data-f="col"]').value,n:r.querySelector('[data-f="n"]').value,kw:r.querySelector('[data-f="kw"]').value}})}
 function rnDraw(){
   $("rnbody").dataset.drawn="1";
   $("rnbody").innerHTML='<p class="cintro">Rename any category, or add your own. Names only change what you see, so your saved rules, budgets and history keep working. Leave a built-in box empty to use its original name.</p><h3>Built-in categories</h3>'+
-    CATS.filter(function(c){return c.indexOf("c_")!==0}).map(function(c){return'<div class="rnrow"><i style="background:'+COL[c]+'"></i><input type="text" data-c="'+esc(c)+'" value="'+esc(CN[c]||"")+'" placeholder="'+esc(c)+'" maxlength="40" autocomplete="off" aria-label="Name for '+esc(c)+'"></div>'}).join("")+
+    BASECATS.concat([OTHER,PAY]).filter(function(c){return RNH.indexOf(c)<0}).map(function(c){return'<div class="rnrow"><i style="background:'+COL[c]+'"></i><input type="text" data-c="'+esc(c)+'" value="'+esc(RNN[c]||"")+'" placeholder="'+esc(c)+'" maxlength="40" autocomplete="off" aria-label="Name for '+esc(c)+'">'+(c===OTHER||c===PAY?"<span></span>":'<button type="button" class="cx" data-del="'+esc(c)+'" aria-label="Delete '+esc(c)+'">'+XICON+'</button>')+'</div>'}).join("")+
+    (RNH.length?'<p class="cintro">Deleted (tap to bring back):</p><p>'+RNH.map(function(c){return'<button type="button" class="btn ghost sm" data-back="'+esc(c)+'">'+esc(c)+'</button> '}).join("")+'</p>':"")+
     '<h3>Your own categories</h3><p class="cintro">Add words that appear in the merchant name, separated by commas, and matching transactions go in automatically. Or leave it empty and pick the category yourself in the transactions table.</p>'+
     RNX.map(function(x){return'<div class="rncu" data-id="'+esc(x.id)+'"><input type="color" data-f="col" value="'+esc(x.col)+'" aria-label="Colour"><input type="text" data-f="n" value="'+esc(x.n)+'" placeholder="Category name" maxlength="40" autocomplete="off" aria-label="Category name"><button type="button" class="cx" data-rm="'+esc(x.id)+'" aria-label="Remove category">'+XICON+'</button><input type="text" class="kw" data-f="kw" value="'+esc(x.kw)+'" placeholder="Matches, e.g. dentist, vet, pets at home" maxlength="200" autocomplete="off" aria-label="Words to match"></div>'}).join("")+
     '<button class="btn ghost sm" type="button" id="rnadd">Add category</button>'}
-$("rnbtn").onclick=function(){RNX=CUSTOM.map(function(x){return{id:x.id,col:x.col,n:CN[x.id]||"",kw:x.kw}});rnDraw();$("rnmsg").textContent="";$("rn").showModal()};
+$("rnbtn").onclick=function(){RNX=CUSTOM.map(function(x){return{id:x.id,col:x.col,n:CN[x.id]||"",kw:x.kw}});RNH=REMOVED.slice();RNN=Object.assign({},CN);$("rnbody").innerHTML="";rnDraw();$("rnmsg").textContent="";$("rn").showModal()};
 $("rnbody").addEventListener("click",function(e){
   if(e.target.closest("#rnadd")){rnSync();if(RNX.length>=20){$("rnmsg").textContent="That’s the maximum of 20 of your own categories.";return}
     RNX.push({id:"c_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),col:CPAL[RNX.length%CPAL.length],n:"",kw:""});rnDraw();
     var l=document.querySelectorAll('#rnbody [data-f="n"]');if(l.length){l[l.length-1].focus();l[l.length-1].scrollIntoView({block:"nearest"})}return}
+  var del=e.target.closest("[data-del]");if(del){rnSync();RNH.push(del.dataset.del);rnDraw();return}
+  var back=e.target.closest("[data-back]");if(back){rnSync();RNH=RNH.filter(function(c){return c!==back.dataset.back});rnDraw();return}
   var rm=e.target.closest("[data-rm]");if(rm){rnSync();RNX=RNX.filter(function(x){return x.id!==rm.dataset.rm});rnDraw()}});
 $("rnx").onclick=$("rncancel").onclick=function(){$("rn").close()};
-$("rnreset").onclick=function(){rnSync();document.querySelectorAll("#rnbody input[data-c]").forEach(function(el){el.value=""});$("rnmsg").textContent=""};
+$("rnreset").onclick=function(){rnSync();document.querySelectorAll("#rnbody input[data-c]").forEach(function(el){el.value=""});rnSync();RNH=[];rnDraw();$("rnmsg").textContent=""};
 $("rnsave").onclick=function(){
   rnSync();var N={},seen={},bad=[],cu=[];
   document.querySelectorAll("#rnbody input").forEach(function(el){el.classList.remove("bad")});
   document.querySelectorAll("#rnbody input[data-c]").forEach(function(el){var v=el.value.trim().replace(/\s+/g," ");if(v&&v!==el.dataset.c)N[el.dataset.c]=v});
   RNX.forEach(function(x){var v=x.n.trim().replace(/\s+/g," ");cu.push({id:x.id,col:/^#[0-9a-fA-F]{6}$/.test(x.col)?x.col:CPAL[0],kw:x.kw.trim()});if(v)N[x.id]=v});
-  var names=[];BASECATS.concat(cu.map(function(x){return x.id}),[OTHER,PAY]).forEach(function(c){names.push([c,N[c]||c])});
+  var names=[];BASECATS.filter(function(c){return RNH.indexOf(c)<0}).concat(cu.map(function(x){return x.id}),[OTHER,PAY]).forEach(function(c){names.push([c,N[c]||c])});
   names.forEach(function(p){var k=p[1].toLowerCase();if(seen[k]){bad.push(p[0],seen[k])}seen[k]=p[0]});
   cu.forEach(function(x){if(!N[x.id])bad.push(x.id)});
   if(bad.length){
     bad.forEach(function(c){var el=c.indexOf("c_")===0?document.querySelector('#rnbody .rncu[data-id="'+c+'"] [data-f="n"]'):document.querySelector('#rnbody input[data-c="'+c.replace(/"/g,'\\"')+'"]');if(el)el.classList.add("bad")});
     $("rnmsg").textContent="Every category needs its own name. Fix the outlined boxes.";return}
-  CUSTOM=cu;rebuildCats();CN=N;saveCatNames();$("rn").close();
+  CUSTOM=cu;REMOVED=RNH.slice();rebuildCats();CN=N;saveCatNames();$("rn").close();
   if(S.raw.length)render();if(!$("bform").hidden&&E)openEditor()};
 
 /* ---------- Collapsible sections ---------- */
