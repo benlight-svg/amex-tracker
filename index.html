@@ -1012,7 +1012,8 @@ main .top,#trk .t-head,#bud .t-head{background:color-mix(in srgb,var(--bg) 72%,t
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" defer></script>
 </head>
 <body>
-<div id="auth"><form id="authform" class="authcard"><h1>Amex spending analyser</h1><p class="note">Sign in to see your saved history.</p><label>Email<input id="em" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="12" required></label><div class="err" id="amsg" role="alert"></div><button class="btn" type="submit">Sign in</button><button class="btn ghost" id="signup" type="button">Create account</button></form></div>
+<div id="auth"><form id="authform" class="authcard"><h1>Amex spending analyser</h1><p class="note">Sign in to see your saved history.</p><label>Email<input id="em" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="12" required></label><div class="err" id="amsg" role="alert"></div><button class="btn" type="submit">Sign in</button><button class="btn ghost" id="signup" type="button">Create account</button><button class="btn ghost" id="forgot" type="button">Forgot password?</button></form></div>
+<div id="newpw" hidden style="position:fixed;inset:0;z-index:9999;background:#fff;color:#111;overflow:auto;padding:24px"><form id="newpwform" style="max-width:340px;margin:40px auto;display:grid;gap:12px"><h2>Set a new password</h2><label>New password (12+ characters)<input id="np" type="password" autocomplete="new-password" minlength="12" required style="width:100%"></label><div id="npmsg" role="alert"></div><button class="btn" type="submit">Save password</button></form></div>
 <main hidden>
 <div class="top"><h1>Analyser</h1><div class="who"><button class="btn" id="upbtn" type="button" aria-label="Upload statement"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i><span>Upload statement</span></button><button class="icon" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="icon" id="signout" type="button" aria-label="Sign out" title="Sign out"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></button></div></div>
 <p class="sub">Upload your Amex CSV each month. Your history is saved to your private account.</p>
@@ -1446,11 +1447,17 @@ $("sample").onclick=function(){
 
 /* ---------- Supabase: login, saved history, category rules ---------- */
 var SB_URL="https://ahijsujpcwnmehjhiknx.supabase.co",SB_KEY="sb_publishable_XgqizTZScHD5XTaGdudvTA_m4kjFsFo";
+var RECOVERY=location.hash.indexOf("type=recovery")>-1;
 var sb=window.supabase.createClient(SB_URL,SB_KEY),USER=null,loadedFor=null;
 function authMsg(t){$("amsg").textContent=t}
 $("authform").onsubmit=function(e){e.preventDefault();authMsg("");sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){if(r.error)authMsg(r.error.message)})};
 $("signup").onclick=function(){var em=$("em").value.trim(),pw=$("pw").value;if(!em||pw.length<12){authMsg("Enter your email and a password of at least 12 characters.");return}
   sb.auth.signUp({email:em,password:pw}).then(function(r){authMsg(r.error?r.error.message:"Account created. If email confirmation is on, check your inbox, then sign in.")})};
+$("forgot").onclick=function(){var em=$("em").value.trim();if(!em){authMsg("Type your email above, then press Forgot password.");return}
+  sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname}).then(function(r){authMsg(r.error?r.error.message:"If that account exists, a reset link is on its way.")})};
+function showNewPw(){$("newpw").hidden=false}
+sb.auth.onAuthStateChange(function(ev,session){if(ev==="PASSWORD_RECOVERY"||(RECOVERY&&session))showNewPw()});
+$("newpwform").onsubmit=function(e){e.preventDefault();sb.auth.updateUser({password:$("np").value}).then(function(r){if(r.error){$("npmsg").textContent=r.error.message;return}RECOVERY=false;$("np").value="";$("newpw").hidden=true;alert("Password changed.")})};
 $("signout").onclick=function(){sb.auth.signOut()};
 sb.auth.onAuthStateChange(function(ev,session){
   USER=session?session.user:null;
